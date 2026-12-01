@@ -984,7 +984,7 @@ class DefaultAssetPickerBuilderDelegate<T extends DefaultAssetPickerProvider>
       asset,
       selected,
     );
-    if (selectPredicateResult == false) {
+    if (selectPredicateResult == false || !context.mounted) {
       return;
     }
     final provider = context.read<T>();
@@ -1207,7 +1207,7 @@ class DefaultAssetPickerBuilderDelegate<T extends DefaultAssetPickerProvider>
       pageRouteSettings: viewerPageRouteSettings,
       pageRouteBuilder: viewerPageRouteBuilder,
     );
-    if (result != null) {
+    if (result != null && context.mounted) {
       Navigator.maybeOf(context)?.maybePop(result);
     }
   }

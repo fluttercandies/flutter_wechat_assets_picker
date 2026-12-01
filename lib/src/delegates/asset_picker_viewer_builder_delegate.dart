@@ -290,7 +290,7 @@ abstract class AssetPickerViewerBuilderDelegate<Asset, Path,
       asset,
       isSelected,
     );
-    if (selectPredicateResult == false) {
+    if (selectPredicateResult == false || !context.mounted) {
       return false;
     }
     if (isSelected) {
@@ -794,7 +794,8 @@ class DefaultAssetPickerViewerBuilderDelegate<
         );
         Future<void> onPressed() async {
           if (isWeChatMoment && hasVideo) {
-            if (await onChangingSelected(context, currentAsset, false)) {
+            if (await onChangingSelected(context, currentAsset, false) &&
+                context.mounted) {
               Navigator.maybeOf(context)?.pop(<AssetEntity>[currentAsset]);
             }
             return;
@@ -805,7 +806,8 @@ class DefaultAssetPickerViewerBuilderDelegate<
             return;
           }
 
-          if (await onChangingSelected(context, currentAsset, false)) {
+          if (await onChangingSelected(context, currentAsset, false) &&
+              context.mounted) {
             Navigator.maybeOf(context)?.pop(
               selectedAssets ?? <AssetEntity>[currentAsset],
             );
