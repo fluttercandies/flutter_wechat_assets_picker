@@ -1026,7 +1026,7 @@ class DefaultAssetPickerBuilderDelegate<T extends DefaultAssetPickerProvider>
     int oldCount = 0;
 
     // Typically for iOS.
-    if (call.arguments case final Map arguments) {
+    if (call.arguments case final Map<Object?, Object?> arguments) {
       if (arguments['newCount'] case final int count) {
         newCount = count;
       }
