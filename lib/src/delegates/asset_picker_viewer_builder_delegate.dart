@@ -290,7 +290,7 @@ abstract class AssetPickerViewerBuilderDelegate<Asset, Path,
       asset,
       isSelected,
     );
-    if (selectPredicateResult == false) {
+    if (selectPredicateResult == false || !context.mounted) {
       return false;
     }
     if (isSelected) {
@@ -523,7 +523,7 @@ class DefaultAssetPickerViewerBuilderDelegate<
           Center(
             child: Icon(
               Icons.video_library,
-              color: themeData.iconTheme.color?.withOpacity(0.54),
+              color: themeData.iconTheme.color?.withValues(alpha: 0.54),
             ),
           ),
         ],
@@ -565,9 +565,9 @@ class DefaultAssetPickerViewerBuilderDelegate<
 
   @override
   Widget bottomDetailBuilder(BuildContext context) {
-    final backgroundColor = themeData.bottomAppBarTheme.color?.withOpacity(
-      themeData.bottomAppBarTheme.color!.opacity *
-          (isAppleOS(context) ? .9 : 1),
+    final backgroundColor = themeData.bottomAppBarTheme.color?.withValues(
+      alpha:
+          themeData.bottomAppBarTheme.color!.a * (isAppleOS(context) ? .9 : 1),
     );
     return ValueListenableBuilder(
       valueListenable: isDisplayingDetail,
@@ -710,7 +710,7 @@ class DefaultAssetPickerViewerBuilderDelegate<
                             color: isSelected
                                 ? null
                                 : themeData.colorScheme.surface
-                                    .withOpacity(0.54),
+                                    .withValues(alpha: 0.54),
                           ),
                         ),
                       ],
@@ -794,7 +794,8 @@ class DefaultAssetPickerViewerBuilderDelegate<
         );
         Future<void> onPressed() async {
           if (isWeChatMoment && hasVideo) {
-            if (await onChangingSelected(context, currentAsset, false)) {
+            if (await onChangingSelected(context, currentAsset, false) &&
+                context.mounted) {
               Navigator.maybeOf(context)?.pop(<AssetEntity>[currentAsset]);
             }
             return;
@@ -805,7 +806,8 @@ class DefaultAssetPickerViewerBuilderDelegate<
             return;
           }
 
-          if (await onChangingSelected(context, currentAsset, false)) {
+          if (await onChangingSelected(context, currentAsset, false) &&
+              context.mounted) {
             Navigator.maybeOf(context)?.pop(
               selectedAssets ?? <AssetEntity>[currentAsset],
             );

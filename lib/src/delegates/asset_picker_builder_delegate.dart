@@ -157,7 +157,7 @@ abstract class AssetPickerBuilderDelegate<Asset, Path> {
   /// The color for interactive texts.
   /// 可交互的文字的颜色
   Color interactiveTextColor(BuildContext context) => Color.lerp(
-        context.iconTheme.color?.withOpacity(.7) ?? Colors.white,
+        context.iconTheme.color?.withValues(alpha: .7) ?? Colors.white,
         Colors.blueAccent,
         0.4,
       )!;
@@ -513,7 +513,7 @@ abstract class AssetPickerBuilderDelegate<Asset, Path> {
           decoration: !isAppleOS(context)
               ? BoxDecoration(
                   borderRadius: BorderRadius.circular(2),
-                  color: theme.iconTheme.color!.withOpacity(0.75),
+                  color: theme.iconTheme.color!.withValues(alpha: 0.75),
                 )
               : null,
           child: ScaleText(
@@ -566,7 +566,7 @@ abstract class AssetPickerBuilderDelegate<Asset, Path> {
       builder: (_, AssetPickerProvider<Asset, Path> p, __) {
         if (!p.selectedAssets.contains(asset) && p.selectedMaximumAssets) {
           return Container(
-            color: theme.colorScheme.surface.withOpacity(.85),
+            color: theme.colorScheme.surface.withValues(alpha: .85),
           );
         }
         return const SizedBox.shrink();
@@ -624,13 +624,14 @@ abstract class AssetPickerBuilderDelegate<Asset, Path> {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 10),
         height: permissionLimitedBarHeight,
-        color: theme.primaryColor.withOpacity(isAppleOS(context) ? 0.90 : 1),
+        color:
+            theme.primaryColor.withValues(alpha: isAppleOS(context) ? 0.90 : 1),
         child: Row(
           children: <Widget>[
             const SizedBox(width: 5),
             Icon(
               Icons.warning,
-              color: Colors.orange[400]!.withOpacity(.8),
+              color: Colors.orange[400]!.withValues(alpha: .8),
             ),
             const SizedBox(width: 15),
             Expanded(
@@ -644,7 +645,7 @@ abstract class AssetPickerBuilderDelegate<Asset, Path> {
             ),
             Icon(
               Icons.keyboard_arrow_right,
-              color: context.iconTheme.color?.withOpacity(.5),
+              color: context.iconTheme.color?.withValues(alpha: .5),
             ),
           ],
         ),
@@ -662,9 +663,9 @@ abstract class AssetPickerBuilderDelegate<Asset, Path> {
         padding: const EdgeInsets.symmetric(horizontal: 20).copyWith(
           bottom: context.bottomPadding,
         ),
-        color: theme.bottomAppBarTheme.color?.withOpacity(
-          theme.bottomAppBarTheme.color!.opacity *
-              (isAppleOS(context) ? .9 : 1),
+        color: theme.bottomAppBarTheme.color?.withValues(
+          alpha:
+              theme.bottomAppBarTheme.color!.a * (isAppleOS(context) ? .9 : 1),
         ),
         child: Row(
           children: <Widget>[
@@ -984,7 +985,7 @@ class DefaultAssetPickerBuilderDelegate<T extends DefaultAssetPickerProvider>
       asset,
       selected,
     );
-    if (selectPredicateResult == false) {
+    if (selectPredicateResult == false || !context.mounted) {
       return;
     }
     final provider = context.read<T>();
@@ -1026,7 +1027,7 @@ class DefaultAssetPickerBuilderDelegate<T extends DefaultAssetPickerProvider>
     int oldCount = 0;
 
     // Typically for iOS.
-    if (call.arguments case final Map arguments) {
+    if (call.arguments case final Map<Object?, Object?> arguments) {
       if (arguments['newCount'] case final int count) {
         newCount = count;
       }
@@ -1207,7 +1208,7 @@ class DefaultAssetPickerBuilderDelegate<T extends DefaultAssetPickerProvider>
       pageRouteSettings: viewerPageRouteSettings,
       pageRouteBuilder: viewerPageRouteBuilder,
     );
-    if (result != null) {
+    if (result != null && context.mounted) {
       Navigator.maybeOf(context)?.maybePop(result);
     }
   }
@@ -1945,14 +1946,15 @@ class DefaultAssetPickerBuilderDelegate<T extends DefaultAssetPickerProvider>
             state == PMRequestState.failed
                 ? Icons.cloud_off
                 : Icons.cloud_download_outlined,
-            color: context.iconTheme.color?.withOpacity(.4),
+            color: context.iconTheme.color?.withValues(alpha: .4),
             size: 24.0,
           ),
           if (state != PMRequestState.success && state != PMRequestState.failed)
             ScaleText(
               ' ${((progress ?? 0) * 100).toInt()}%',
               style: TextStyle(
-                color: context.textTheme.bodyMedium?.color?.withOpacity(.4),
+                color:
+                    context.textTheme.bodyMedium?.color?.withValues(alpha: .4),
                 fontSize: 12.0,
               ),
             ),
@@ -2170,7 +2172,7 @@ class DefaultAssetPickerBuilderDelegate<T extends DefaultAssetPickerProvider>
               child: DecoratedBox(
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: theme.iconTheme.color!.withOpacity(0.5),
+                  color: theme.iconTheme.color!.withValues(alpha: 0.5),
                 ),
                 child: ValueListenableBuilder<bool>(
                   valueListenable: isSwitchingPath,
@@ -2210,11 +2212,13 @@ class DefaultAssetPickerBuilderDelegate<T extends DefaultAssetPickerProvider>
       }
       if (pathEntity.type.containsAudio()) {
         return ColoredBox(
-          color: theme.colorScheme.primary.withOpacity(0.12),
+          color: theme.colorScheme.primary.withValues(alpha: 0.12),
           child: const Center(child: Icon(Icons.audiotrack)),
         );
       }
-      return ColoredBox(color: theme.colorScheme.primary.withOpacity(0.12));
+      return ColoredBox(
+        color: theme.colorScheme.primary.withValues(alpha: 0.12),
+      );
     }
 
     final String pathName =
@@ -2350,7 +2354,7 @@ class DefaultAssetPickerBuilderDelegate<T extends DefaultAssetPickerProvider>
                     p.selectedAssets.isNotEmpty);
         if (isDisabled) {
           return Container(
-            color: theme.colorScheme.surface.withOpacity(.85),
+            color: theme.colorScheme.surface.withValues(alpha: .85),
           );
         }
         return const SizedBox.shrink();
@@ -2437,8 +2441,8 @@ class DefaultAssetPickerBuilderDelegate<T extends DefaultAssetPickerProvider>
               duration: switchingPathDuration,
               padding: EdgeInsets.all(indicatorSize * .35),
               color: selected
-                  ? theme.colorScheme.primary.withOpacity(.45)
-                  : theme.colorScheme.surface.withOpacity(.1),
+                  ? theme.colorScheme.primary.withValues(alpha: .45)
+                  : theme.colorScheme.surface.withValues(alpha: .1),
               child: selected && !isSingleAssetMode
                   ? Align(
                       alignment: AlignmentDirectional.topStart,
@@ -2451,7 +2455,7 @@ class DefaultAssetPickerBuilderDelegate<T extends DefaultAssetPickerProvider>
                             '${index + 1}',
                             style: TextStyle(
                               color: theme.textTheme.bodyLarge?.color
-                                  ?.withOpacity(.75),
+                                  ?.withValues(alpha: .75),
                               fontWeight: FontWeight.w600,
                               height: 1,
                             ),
@@ -2535,13 +2539,14 @@ class DefaultAssetPickerBuilderDelegate<T extends DefaultAssetPickerProvider>
         padding: const EdgeInsets.symmetric(horizontal: 10)
             .add(EdgeInsets.only(bottom: bottomPadding)),
         height: permissionLimitedBarHeight + bottomPadding,
-        color: theme.primaryColor.withOpacity(isAppleOS(context) ? 0.90 : 1),
+        color:
+            theme.primaryColor.withValues(alpha: isAppleOS(context) ? 0.90 : 1),
         child: Row(
           children: <Widget>[
             const SizedBox(width: 5),
             Icon(
               Icons.warning,
-              color: Colors.orange[400]!.withOpacity(.8),
+              color: Colors.orange[400]!.withValues(alpha: .8),
             ),
             const SizedBox(width: 15),
             Expanded(
@@ -2555,7 +2560,7 @@ class DefaultAssetPickerBuilderDelegate<T extends DefaultAssetPickerProvider>
             ),
             Icon(
               Icons.keyboard_arrow_right,
-              color: context.iconTheme.color?.withOpacity(.5),
+              color: context.iconTheme.color?.withValues(alpha: .5),
             ),
           ],
         ),
@@ -2573,8 +2578,8 @@ class DefaultAssetPickerBuilderDelegate<T extends DefaultAssetPickerProvider>
           padding: const EdgeInsets.symmetric(horizontal: 20).copyWith(
             bottom: context.bottomPadding,
           ),
-          color: theme.bottomAppBarTheme.color?.withOpacity(
-            theme.bottomAppBarTheme.color!.opacity *
+          color: theme.bottomAppBarTheme.color?.withValues(
+            alpha: theme.bottomAppBarTheme.color!.a *
                 (isAppleOS(context) ? .9 : 1),
           ),
           child: Row(

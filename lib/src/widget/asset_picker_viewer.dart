@@ -112,6 +112,9 @@ class AssetPickerViewer<
     AssetPickerViewerPageRouteBuilder<List<Asset>>? pageRouteBuilder,
   }) async {
     await AssetPicker.permissionCheck(requestOption: permissionRequestOption);
+    if (!context.mounted) {
+      return null;
+    }
     final viewer = AssetPickerViewer<Asset, Path, Provider, Delegate>(
       builder: delegate,
     );

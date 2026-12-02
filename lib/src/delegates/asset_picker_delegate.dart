@@ -81,6 +81,9 @@ class AssetPickerDelegate {
     final PermissionState ps = await permissionCheck(
       requestOption: permissionRequestOption,
     );
+    if (!context.mounted) {
+      return null;
+    }
     final AssetPickerPageRoute<List<AssetEntity>> route =
         pageRouteBuilder?.call(const SizedBox.shrink()) ??
             AssetPickerPageRoute<List<AssetEntity>>(
@@ -171,6 +174,9 @@ class AssetPickerDelegate {
     AssetPickerPageRouteBuilder<List<Asset>>? pageRouteBuilder,
   }) async {
     await permissionCheck(requestOption: permissionRequestOption);
+    if (!context.mounted) {
+      return null;
+    }
     final picker = AssetPicker<Asset, Path, Delegate>(
       key: key,
       permissionRequestOption: permissionRequestOption,

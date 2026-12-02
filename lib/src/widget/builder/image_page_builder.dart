@@ -284,7 +284,7 @@ class _LivePhotoWidgetState extends State<_LivePhotoWidget> {
       return;
     }
     _showVideo.value = false;
-    await Future.delayed(kThemeChangeDuration);
+    await Future<void>.delayed(kThemeChangeDuration);
     if (!mounted) {
       return;
     }
