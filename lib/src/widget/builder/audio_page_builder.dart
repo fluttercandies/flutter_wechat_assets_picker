@@ -4,7 +4,7 @@
 
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:photo_manager/photo_manager.dart';
 import 'package:video_player/video_player.dart';
 import 'package:wechat_picker_library/wechat_picker_library.dart';
@@ -182,11 +182,9 @@ class _AudioPageBuilderState extends State<AudioPageBuilder> {
       builder: (BuildContext _, AsyncSnapshot<Duration> data) {
         return ScaleText(
           '${durationBuilder(data.data!)} / ${durationBuilder(assetDuration)}',
-          style: const TextStyle(
-            fontSize: 20,
-            fontWeight: FontWeight.normal,
-          ),
-          semanticsLabel: '${semanticsDurationBuilder(data.data!)}'
+          style: const TextStyle(fontSize: 20, fontWeight: FontWeight.normal),
+          semanticsLabel:
+              '${semanticsDurationBuilder(data.data!)}'
               ' / '
               '${semanticsDurationBuilder(assetDuration)}',
         );

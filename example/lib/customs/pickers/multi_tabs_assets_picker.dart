@@ -4,8 +4,8 @@
 
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:wechat_assets_picker/wechat_assets_picker.dart';
 
@@ -44,15 +44,15 @@ class _MultiTabAssetPickerState extends State<MultiTabAssetPicker> {
     );
     final DefaultAssetPickerProvider imagesProvider =
         DefaultAssetPickerProvider(
-      selectedAssets: entities,
-      maxAssets: maxAssets,
-    );
+          selectedAssets: entities,
+          maxAssets: maxAssets,
+        );
     final DefaultAssetPickerProvider videosProvider =
         DefaultAssetPickerProvider(
-      selectedAssets: entities,
-      maxAssets: maxAssets,
-      requestType: RequestType.video,
-    );
+          selectedAssets: entities,
+          maxAssets: maxAssets,
+          requestType: RequestType.video,
+        );
     final MultiTabAssetPickerBuilder builder = MultiTabAssetPickerBuilder(
       provider: provider,
       imagesProvider: imagesProvider,
@@ -79,8 +79,8 @@ class _MultiTabAssetPickerState extends State<MultiTabAssetPicker> {
       curve: Curves.easeInOut,
       height: entities.isNotEmpty
           ? isDisplayingDetail
-              ? 120.0
-              : 80.0
+                ? 120.0
+                : 80.0
           : 40.0,
       child: Column(
         children: <Widget>[
@@ -99,9 +99,7 @@ class _MultiTabAssetPickerState extends State<MultiTabAssetPicker> {
                 children: <Widget>[
                   Text(context.l10n.selectedAssetsText),
                   Container(
-                    margin: const EdgeInsets.symmetric(
-                      horizontal: 10.0,
-                    ),
+                    margin: const EdgeInsets.symmetric(horizontal: 10.0),
                     padding: const EdgeInsets.all(4.0),
                     decoration: const BoxDecoration(
                       shape: BoxShape.circle,
@@ -109,10 +107,7 @@ class _MultiTabAssetPickerState extends State<MultiTabAssetPicker> {
                     ),
                     child: Text(
                       '${entities.length}',
-                      style: const TextStyle(
-                        color: Colors.white,
-                        height: 1.0,
-                      ),
+                      style: const TextStyle(color: Colors.white, height: 1.0),
                     ),
                   ),
                   if (entities.isNotEmpty)
@@ -141,10 +136,7 @@ class _MultiTabAssetPickerState extends State<MultiTabAssetPicker> {
         scrollDirection: Axis.horizontal,
         itemCount: entities.length,
         itemBuilder: (_, int index) => Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: 8.0,
-            vertical: 16.0,
-          ),
+          padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 16.0),
           child: AspectRatio(
             aspectRatio: 1.0,
             child: Stack(
@@ -214,11 +206,7 @@ class _MultiTabAssetPickerState extends State<MultiTabAssetPicker> {
           borderRadius: BorderRadius.circular(4.0),
           color: theme.canvasColor.withOpacity(0.5),
         ),
-        child: Icon(
-          Icons.close,
-          color: theme.iconTheme.color,
-          size: 18.0,
-        ),
+        child: Icon(Icons.close, color: theme.iconTheme.color, size: 18.0),
       ),
     );
   }
@@ -282,7 +270,7 @@ final class MultiTabAssetPickerBuilder
   @override
   void initState(
     AssetPickerState<AssetEntity, AssetPathEntity, MultiTabAssetPickerBuilder>
-        state,
+    state,
   ) {
     super.initState(state);
     _tabController = TabController(length: 3, vsync: state);
@@ -313,53 +301,57 @@ final class MultiTabAssetPickerBuilder
               borderRadius: BorderRadius.circular(999),
               color: theme.dividerColor,
             ),
-            child: Selector<DefaultAssetPickerProvider,
-                PathWrapper<AssetPathEntity>?>(
-              selector: (_, DefaultAssetPickerProvider p) => p.currentPath,
-              builder: (_, PathWrapper<AssetPathEntity>? p, Widget? w) => Row(
-                mainAxisSize: MainAxisSize.min,
-                children: <Widget>[
-                  if (p != null)
-                    Flexible(
-                      child: Text(
-                        isPermissionLimited && p.path.isAll
-                            ? textDelegate.accessiblePathName
-                            : p.path.name,
-                        style: const TextStyle(
-                          fontSize: 17,
-                          fontWeight: FontWeight.normal,
-                        ),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
+            child:
+                Selector<
+                  DefaultAssetPickerProvider,
+                  PathWrapper<AssetPathEntity>?
+                >(
+                  selector: (_, DefaultAssetPickerProvider p) => p.currentPath,
+                  builder: (_, PathWrapper<AssetPathEntity>? p, Widget? w) =>
+                      Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: <Widget>[
+                          if (p != null)
+                            Flexible(
+                              child: Text(
+                                isPermissionLimited && p.path.isAll
+                                    ? textDelegate.accessiblePathName
+                                    : p.path.name,
+                                style: const TextStyle(
+                                  fontSize: 17,
+                                  fontWeight: FontWeight.normal,
+                                ),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                          w!,
+                        ],
                       ),
-                    ),
-                  w!,
-                ],
-              ),
-              child: Padding(
-                padding: const EdgeInsetsDirectional.only(start: 5),
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: theme.iconTheme.color!.withOpacity(0.5),
-                  ),
-                  child: ValueListenableBuilder<bool>(
-                    valueListenable: isSwitchingPath,
-                    builder: (_, bool isSwitchingPath, Widget? w) {
-                      return Transform.rotate(
-                        angle: isSwitchingPath ? math.pi : 0,
-                        child: w,
-                      );
-                    },
-                    child: Icon(
-                      Icons.keyboard_arrow_down,
-                      size: 20,
-                      color: theme.colorScheme.primary,
+                  child: Padding(
+                    padding: const EdgeInsetsDirectional.only(start: 5),
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: theme.iconTheme.color!.withOpacity(0.5),
+                      ),
+                      child: ValueListenableBuilder<bool>(
+                        valueListenable: isSwitchingPath,
+                        builder: (_, bool isSwitchingPath, Widget? w) {
+                          return Transform.rotate(
+                            angle: isSwitchingPath ? math.pi : 0,
+                            child: w,
+                          );
+                        },
+                        child: Icon(
+                          Icons.keyboard_arrow_down,
+                          size: 20,
+                          color: theme.colorScheme.primary,
+                        ),
+                      ),
                     ),
                   ),
                 ),
-              ),
-            ),
           ),
         ),
       );
@@ -367,9 +359,9 @@ final class MultiTabAssetPickerBuilder
 
     return ChangeNotifierProvider<TabController>.value(
       value: _tabController,
-      builder: (_, __) => Selector<TabController, int>(
+      builder: (_, _) => Selector<TabController, int>(
         selector: (_, TabController p) => p.index,
-        builder: (_, int index, __) {
+        builder: (_, int index, _) {
           return ChangeNotifierProvider<DefaultAssetPickerProvider>.value(
             value: switch (index) {
               1 => videosProvider,
@@ -386,16 +378,14 @@ final class MultiTabAssetPickerBuilder
   @override
   Widget confirmButton(BuildContext context) {
     final Widget button = Consumer<DefaultAssetPickerProvider>(
-      builder: (_, DefaultAssetPickerProvider p, __) {
+      builder: (_, DefaultAssetPickerProvider p, _) {
         return MaterialButton(
           minWidth: p.isSelectedNotEmpty ? 48 : 20,
           height: appBarItemHeight,
           padding: const EdgeInsets.symmetric(horizontal: 12),
           disabledColor: theme.dividerColor,
           color: p.isSelectedNotEmpty ? themeColor : theme.dividerColor,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(3),
-          ),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(3)),
           onPressed: p.isSelectedNotEmpty
               ? () => Navigator.maybeOf(context)?.maybePop(p.selectedAssets)
               : null,
@@ -403,7 +393,7 @@ final class MultiTabAssetPickerBuilder
           child: Text(
             p.isSelectedNotEmpty && !isSingleAssetMode
                 ? '${textDelegate.confirm}'
-                    ' (${p.selectedAssets.length}/${p.maxAssets})'
+                      ' (${p.selectedAssets.length}/${p.maxAssets})'
                 : textDelegate.confirm,
             style: TextStyle(
               color: p.isSelectedNotEmpty
@@ -418,16 +408,16 @@ final class MultiTabAssetPickerBuilder
     );
     return ChangeNotifierProvider<TabController>.value(
       value: _tabController,
-      builder: (_, __) => Selector<TabController, int>(
+      builder: (_, _) => Selector<TabController, int>(
         selector: (_, TabController p) => p.index,
-        builder: (_, int index, __) {
+        builder: (_, int index, _) {
           return ChangeNotifierProvider<DefaultAssetPickerProvider>.value(
             value: switch (index) {
               1 => videosProvider,
               2 => imagesProvider,
               _ => provider,
             },
-            builder: (_, __) => button,
+            builder: (_, _) => button,
           );
         },
       ),
@@ -523,7 +513,7 @@ final class MultiTabAssetPickerBuilder
 
   Widget _buildGrid(BuildContext context) {
     return Consumer<DefaultAssetPickerProvider>(
-      builder: (context, p, __) {
+      builder: (context, p, _) {
         final hasAssetsToDisplay = p.hasAssetsToDisplay;
         final shouldBuildSpecialItems = assetsGridSpecialItemsFinalized(
           context: context,

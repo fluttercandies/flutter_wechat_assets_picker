@@ -2,7 +2,7 @@
 // Use of this source code is governed by an Apache license that can be found
 // in the LICENSE file.
 
-import 'package:flutter/material.dart' show Color, ThemeData;
+import 'package:material_ui/material_ui.dart' show Color, ThemeData;
 import 'package:photo_manager/photo_manager.dart';
 
 import '../constants/typedefs.dart';
@@ -41,23 +41,23 @@ class AssetPickerConfig {
     this.shouldAutoplayPreview = false,
     this.dragToSelect,
     this.enableLivePhoto = true,
-  })  : assert(
-          pickerTheme == null || themeColor == null,
-          'pickerTheme and themeColor cannot be set at the same time.',
-        ),
-        assert(maxAssets > 0, 'maxAssets must be greater than 0.'),
-        assert(pageSize > 0, 'pageSize must be greater than 0.'),
-        assert(gridCount > 0, 'gridCount must be greater than 0.'),
-        assert(
-          pageSize % gridCount == 0,
-          'pageSize must be a multiple of gridCount.',
-        ),
-        assert(
-          specialPickerType != SpecialPickerType.wechatMoment ||
-              requestType == RequestType.common,
-          'SpecialPickerType.wechatMoment and requestType '
-          'cannot be set at the same time.',
-        );
+  }) : assert(
+         pickerTheme == null || themeColor == null,
+         'pickerTheme and themeColor cannot be set at the same time.',
+       ),
+       assert(maxAssets > 0, 'maxAssets must be greater than 0.'),
+       assert(pageSize > 0, 'pageSize must be greater than 0.'),
+       assert(gridCount > 0, 'gridCount must be greater than 0.'),
+       assert(
+         pageSize % gridCount == 0,
+         'pageSize must be a multiple of gridCount.',
+       ),
+       assert(
+         specialPickerType != SpecialPickerType.wechatMoment ||
+             requestType == RequestType.common,
+         'SpecialPickerType.wechatMoment and requestType '
+         'cannot be set at the same time.',
+       );
 
   /// Selected assets.
   /// 已选中的资源
@@ -191,7 +191,7 @@ class AssetPickerConfig {
 
   /// {@macro wechat_assets_picker.AssetsChangeRefreshPredicate}
   final AssetsChangeRefreshPredicate<AssetPathEntity>?
-      assetsChangeRefreshPredicate;
+  assetsChangeRefreshPredicate;
 
   /// Whether the preview should auto play.
   /// 预览是否自动播放

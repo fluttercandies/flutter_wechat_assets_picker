@@ -8,10 +8,7 @@ import '../constants/typedefs.dart';
 /// 允许用户在选择器中添加一个自定义item，并指定其位置。
 @immutable
 class SpecialItem<Path> {
-  const SpecialItem({
-    required this.position,
-    required this.builder,
-  });
+  const SpecialItem({required this.position, required this.builder});
 
   /// Define how the item will be positioned.
   /// 定义如何摆放item。
@@ -31,10 +28,7 @@ class SpecialItem<Path> {
 /// 已被构建的 [SpecialItem]，包含其位置和 widget 信息。
 @immutable
 final class SpecialItemFinalized {
-  const SpecialItemFinalized({
-    required this.position,
-    required this.item,
-  });
+  const SpecialItemFinalized({required this.position, required this.item});
 
   final SpecialItemPosition position;
   final Widget item;

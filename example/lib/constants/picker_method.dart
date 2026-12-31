@@ -2,7 +2,7 @@
 // Use of this source code is governed by an Apache license that can be found
 // in the LICENSE file.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:wechat_assets_picker/wechat_assets_picker.dart';
 import 'package:wechat_camera_picker/wechat_camera_picker.dart';
 
@@ -109,7 +109,8 @@ class PickMethod {
             selectedAssets: assets,
             requestType: RequestType.image,
             filterOptions: CustomFilter.sql(
-              where: '${CustomColumns.base.mediaType} = 1'
+              where:
+                  '${CustomColumns.base.mediaType} = 1'
                   ' AND '
                   '${CustomColumns.darwin.mediaSubtypes} & (1 << 3) = (1 << 3)',
             ),
@@ -138,39 +139,41 @@ class PickMethod {
             specialItems: [
               SpecialItem(
                 position: SpecialItemPosition.prepend,
-                builder: (
-                  BuildContext context,
-                  AssetPathEntity? path,
-                  PermissionState permissionState,
-                ) {
-                  if (path?.isAll != true) {
-                    return null;
-                  }
-                  return Semantics(
-                    label: textDelegate.sActionUseCameraHint,
-                    button: true,
-                    onTapHint: textDelegate.sActionUseCameraHint,
-                    child: GestureDetector(
-                      behavior: HitTestBehavior.opaque,
-                      onTap: () async {
-                        Feedback.forTap(context);
-                        final AssetEntity? result =
-                            await _pickFromCamera(context);
-                        if (result != null) {
-                          handleResult(context, result);
-                        }
-                      },
-                      child: Container(
-                        padding: const EdgeInsets.all(28.0),
-                        color: Theme.of(context).dividerColor,
-                        child: const FittedBox(
-                          fit: BoxFit.fill,
-                          child: Icon(Icons.camera_enhance),
+                builder:
+                    (
+                      BuildContext context,
+                      AssetPathEntity? path,
+                      PermissionState permissionState,
+                    ) {
+                      if (path?.isAll != true) {
+                        return null;
+                      }
+                      return Semantics(
+                        label: textDelegate.sActionUseCameraHint,
+                        button: true,
+                        onTapHint: textDelegate.sActionUseCameraHint,
+                        child: GestureDetector(
+                          behavior: HitTestBehavior.opaque,
+                          onTap: () async {
+                            Feedback.forTap(context);
+                            final AssetEntity? result = await _pickFromCamera(
+                              context,
+                            );
+                            if (result != null) {
+                              handleResult(context, result);
+                            }
+                          },
+                          child: Container(
+                            padding: const EdgeInsets.all(28.0),
+                            color: Theme.of(context).dividerColor,
+                            child: const FittedBox(
+                              fit: BoxFit.fill,
+                              child: Icon(Icons.camera_enhance),
+                            ),
+                          ),
                         ),
-                      ),
-                    ),
-                  );
-                },
+                      );
+                    },
               ),
             ],
           ),
@@ -194,49 +197,56 @@ class PickMethod {
             specialItems: [
               SpecialItem(
                 position: SpecialItemPosition.prepend,
-                builder: (
-                  BuildContext context,
-                  AssetPathEntity? path,
-                  PermissionState permissionState,
-                ) {
-                  if (path?.isAll != true) {
-                    return null;
-                  }
-                  return Semantics(
-                    label: textDelegate.sActionUseCameraHint,
-                    button: true,
-                    onTapHint: textDelegate.sActionUseCameraHint,
-                    child: GestureDetector(
-                      behavior: HitTestBehavior.opaque,
-                      onTap: () async {
-                        final AssetEntity? result =
-                            await _pickFromCamera(context);
-                        if (result == null) {
-                          return;
-                        }
-                        final picker = context.findAncestorWidgetOfExactType<
-                            AssetPicker<AssetEntity, AssetPathEntity,
-                                DefaultAssetPickerBuilderDelegate>>()!;
-                        final p = picker.builder.provider;
-                        await p.switchPath(
-                          PathWrapper<AssetPathEntity>(
-                            path: await p.currentPath!.path
-                                .obtainForNewProperties(),
+                builder:
+                    (
+                      BuildContext context,
+                      AssetPathEntity? path,
+                      PermissionState permissionState,
+                    ) {
+                      if (path?.isAll != true) {
+                        return null;
+                      }
+                      return Semantics(
+                        label: textDelegate.sActionUseCameraHint,
+                        button: true,
+                        onTapHint: textDelegate.sActionUseCameraHint,
+                        child: GestureDetector(
+                          behavior: HitTestBehavior.opaque,
+                          onTap: () async {
+                            final AssetEntity? result = await _pickFromCamera(
+                              context,
+                            );
+                            if (result == null) {
+                              return;
+                            }
+                            final picker = context
+                                .findAncestorWidgetOfExactType<
+                                  AssetPicker<
+                                    AssetEntity,
+                                    AssetPathEntity,
+                                    DefaultAssetPickerBuilderDelegate
+                                  >
+                                >()!;
+                            final p = picker.builder.provider;
+                            await p.switchPath(
+                              PathWrapper<AssetPathEntity>(
+                                path: await p.currentPath!.path
+                                    .obtainForNewProperties(),
+                              ),
+                            );
+                            p.selectAsset(result);
+                          },
+                          child: Container(
+                            padding: const EdgeInsets.all(28.0),
+                            color: Theme.of(context).dividerColor,
+                            child: const FittedBox(
+                              fit: BoxFit.fill,
+                              child: Icon(Icons.camera_enhance),
+                            ),
                           ),
-                        );
-                        p.selectAsset(result);
-                      },
-                      child: Container(
-                        padding: const EdgeInsets.all(28.0),
-                        color: Theme.of(context).dividerColor,
-                        child: const FittedBox(
-                          fit: BoxFit.fill,
-                          child: Icon(Icons.camera_enhance),
                         ),
-                      ),
-                    ),
-                  );
-                },
+                      );
+                    },
               ),
             ],
           ),
@@ -307,15 +317,19 @@ class PickMethod {
             specialItems: [
               SpecialItem(
                 position: SpecialItemPosition.prepend,
-                builder: (
-                  BuildContext context,
-                  AssetPathEntity? path,
-                  PermissionState permissionState,
-                ) {
-                  return const Center(
-                    child: Text('Custom Widget', textAlign: TextAlign.center),
-                  );
-                },
+                builder:
+                    (
+                      BuildContext context,
+                      AssetPathEntity? path,
+                      PermissionState permissionState,
+                    ) {
+                      return const Center(
+                        child: Text(
+                          'Custom Widget',
+                          textAlign: TextAlign.center,
+                        ),
+                      );
+                    },
               ),
             ],
           ),
@@ -341,48 +355,58 @@ class PickMethod {
             specialItems: [
               SpecialItem(
                 position: SpecialItemPosition.prepend,
-                builder: (
-                  BuildContext context,
-                  AssetPathEntity? path,
-                  PermissionState permissionState,
-                ) {
-                  return const Center(
-                    child: Text('Prepand Widget', textAlign: TextAlign.center),
-                  );
-                },
+                builder:
+                    (
+                      BuildContext context,
+                      AssetPathEntity? path,
+                      PermissionState permissionState,
+                    ) {
+                      return const Center(
+                        child: Text(
+                          'Prepand Widget',
+                          textAlign: TextAlign.center,
+                        ),
+                      );
+                    },
               ),
               SpecialItem(
                 position: SpecialItemPosition.append,
-                builder: (
-                  BuildContext context,
-                  AssetPathEntity? path,
-                  PermissionState permissionState,
-                ) {
-                  return const Center(
-                    child: Text('Append Widget', textAlign: TextAlign.center),
-                  );
-                },
+                builder:
+                    (
+                      BuildContext context,
+                      AssetPathEntity? path,
+                      PermissionState permissionState,
+                    ) {
+                      return const Center(
+                        child: Text(
+                          'Append Widget',
+                          textAlign: TextAlign.center,
+                        ),
+                      );
+                    },
               ),
               //builder which return null will not be shown.
               SpecialItem(
                 position: SpecialItemPosition.append,
-                builder: (
-                  BuildContext context,
-                  AssetPathEntity? path,
-                  PermissionState permissionState,
-                ) {
-                  return null;
-                },
+                builder:
+                    (
+                      BuildContext context,
+                      AssetPathEntity? path,
+                      PermissionState permissionState,
+                    ) {
+                      return null;
+                    },
               ),
               SpecialItem(
                 position: SpecialItemPosition.prepend,
-                builder: (
-                  BuildContext context,
-                  AssetPathEntity? path,
-                  PermissionState permissionState,
-                ) {
-                  return null;
-                },
+                builder:
+                    (
+                      BuildContext context,
+                      AssetPathEntity? path,
+                      PermissionState permissionState,
+                    ) {
+                      return null;
+                    },
               ),
             ],
           ),
@@ -547,7 +571,8 @@ class PickMethod {
   final Future<List<AssetEntity>?> Function(
     BuildContext context,
     List<AssetEntity> selectedAssets,
-  ) method;
+  )
+  method;
 
   final GestureLongPressCallback? onLongPress;
 }

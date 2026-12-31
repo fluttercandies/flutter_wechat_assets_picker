@@ -2,7 +2,7 @@
 // Use of this source code is governed by an Apache license that can be found
 // in the LICENSE file.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:wechat_assets_picker/wechat_assets_picker.dart'
     show AssetEntity, AssetPicker, AssetPickerViewer;
 import 'package:wechat_assets_picker_demo/constants/extensions.dart';
@@ -28,26 +28,23 @@ class SelectedAssetsListView extends StatelessWidget {
     final AssetEntity asset = assets.elementAt(index);
     return ValueListenableBuilder<bool>(
       valueListenable: isDisplayingDetail,
-      builder: (_, bool value, __) => GestureDetector(
+      builder: (_, bool value, _) => GestureDetector(
         onTap: () async {
           if (value) {
             final List<AssetEntity>? result =
                 await AssetPickerViewer.pushToViewer(
-              context,
-              currentIndex: index,
-              previewAssets: assets,
-              themeData: AssetPicker.themeData(themeColor),
-            );
+                  context,
+                  currentIndex: index,
+                  previewAssets: assets,
+                  themeData: AssetPicker.themeData(themeColor),
+                );
             onResult(result);
           }
         },
         child: RepaintBoundary(
           child: ClipRRect(
             borderRadius: BorderRadius.circular(8.0),
-            child: AssetWidgetBuilder(
-              entity: asset,
-              isDisplayingDetail: value,
-            ),
+            child: AssetWidgetBuilder(entity: asset, isDisplayingDetail: value),
           ),
         ),
       ),
@@ -88,7 +85,7 @@ class SelectedAssetsListView extends StatelessWidget {
                   Positioned.fill(child: _selectedAssetWidget(context, index)),
                   ValueListenableBuilder<bool>(
                     valueListenable: isDisplayingDetail,
-                    builder: (_, bool value, __) => AnimatedPositioned(
+                    builder: (_, bool value, _) => AnimatedPositioned(
                       duration: kThemeAnimationDuration,
                       top: value ? 6.0 : -30.0,
                       right: value ? 6.0 : -30.0,
@@ -108,13 +105,13 @@ class SelectedAssetsListView extends StatelessWidget {
   Widget build(BuildContext context) {
     return ValueListenableBuilder<bool>(
       valueListenable: isDisplayingDetail,
-      builder: (_, bool value, __) => AnimatedContainer(
+      builder: (_, bool value, _) => AnimatedContainer(
         duration: kThemeChangeDuration,
         curve: Curves.easeInOut,
         height: assets.isNotEmpty
             ? value
-                ? 120.0
-                : 80.0
+                  ? 120.0
+                  : 80.0
             : 40.0,
         child: Column(
           children: <Widget>[

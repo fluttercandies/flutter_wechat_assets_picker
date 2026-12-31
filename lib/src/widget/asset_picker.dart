@@ -5,8 +5,8 @@
 import 'dart:async' show Completer;
 import 'dart:io' as io show Platform;
 
-import 'package:flutter/material.dart' hide Path;
 import 'package:flutter/services.dart' show MethodCall;
+import 'package:material_ui/material_ui.dart' hide Path;
 import 'package:photo_manager/photo_manager.dart';
 import 'package:wechat_picker_library/wechat_picker_library.dart';
 
@@ -18,8 +18,11 @@ import 'asset_picker_page_route.dart';
 
 AssetPickerDelegate _pickerDelegate = const AssetPickerDelegate();
 
-class AssetPicker<Asset, Path,
-        Delegate extends AssetPickerBuilderDelegate<Asset, Path>>
+class AssetPicker<
+  Asset,
+  Path,
+  Delegate extends AssetPickerBuilderDelegate<Asset, Path>
+>
     extends StatefulWidget {
   const AssetPicker({
     super.key,
@@ -71,10 +74,11 @@ class AssetPicker<Asset, Path,
 
   /// {@macro wechat_assets_picker.delegates.AssetPickerDelegate.pickAssetsWithDelegate}
   static Future<List<Asset>?> pickAssetsWithDelegate<
-      Asset,
-      Path,
-      PickerProvider extends AssetPickerProvider<Asset, Path>,
-      Delegate extends AssetPickerBuilderDelegate<Asset, Path>>(
+    Asset,
+    Path,
+    PickerProvider extends AssetPickerProvider<Asset, Path>,
+    Delegate extends AssetPickerBuilderDelegate<Asset, Path>
+  >(
     BuildContext context, {
     required Delegate delegate,
     PermissionRequestOption permissionRequestOption =
@@ -86,14 +90,14 @@ class AssetPicker<Asset, Path,
   }) {
     return _pickerDelegate
         .pickAssetsWithDelegate<Asset, Path, PickerProvider, Delegate>(
-      context,
-      key: key,
-      delegate: delegate,
-      permissionRequestOption: permissionRequestOption,
-      useRootNavigator: useRootNavigator,
-      pageRouteSettings: pageRouteSettings,
-      pageRouteBuilder: pageRouteBuilder,
-    );
+          context,
+          key: key,
+          delegate: delegate,
+          permissionRequestOption: permissionRequestOption,
+          useRootNavigator: useRootNavigator,
+          pageRouteSettings: pageRouteSettings,
+          pageRouteBuilder: pageRouteBuilder,
+        );
   }
 
   /// {@macro wechat_assets_picker.delegates.AssetPickerDelegate.registerObserve}
@@ -116,8 +120,11 @@ class AssetPicker<Asset, Path,
       AssetPickerState<Asset, Path, Delegate>();
 }
 
-class AssetPickerState<Asset, Path,
-        Delegate extends AssetPickerBuilderDelegate<Asset, Path>>
+class AssetPickerState<
+  Asset,
+  Path,
+  Delegate extends AssetPickerBuilderDelegate<Asset, Path>
+>
     extends State<AssetPicker<Asset, Path, Delegate>>
     with TickerProviderStateMixin, WidgetsBindingObserver {
   Completer<PermissionState>? permissionStateLock;

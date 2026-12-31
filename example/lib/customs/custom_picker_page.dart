@@ -2,7 +2,7 @@
 // Use of this source code is governed by an Apache license that can be found
 // in the LICENSE file.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../constants/custom_pick_method.dart';
 import '../constants/extensions.dart';
@@ -58,8 +58,8 @@ class _CustomPickerPageState extends State<CustomPickersPage>
         description: context.l10n.customPickerInstagramLayoutDescription,
         method: (BuildContext context) =>
             Navigator.maybeOf(context)?.push<void>(
-          MaterialPageRoute<void>(builder: (_) => const InstaAssetPicker()),
-        ),
+              MaterialPageRoute<void>(builder: (_) => const InstaAssetPicker()),
+            ),
       ),
     ];
   }
@@ -89,10 +89,7 @@ class _MethodListView extends StatelessWidget {
     return InkWell(
       onTap: () => model.method(context),
       child: Container(
-        padding: const EdgeInsets.symmetric(
-          horizontal: 30.0,
-          vertical: 10.0,
-        ),
+        padding: const EdgeInsets.symmetric(horizontal: 30.0, vertical: 10.0),
         child: Row(
           children: <Widget>[
             Container(
@@ -100,10 +97,7 @@ class _MethodListView extends StatelessWidget {
               width: 48,
               height: 48,
               child: Center(
-                child: Text(
-                  model.icon,
-                  style: const TextStyle(fontSize: 28.0),
-                ),
+                child: Text(model.icon, style: const TextStyle(fontSize: 28.0)),
               ),
             ),
             const SizedBox(width: 12.0),

@@ -16,7 +16,7 @@ on:
 permissions: {}
 
 env:
-  MINIMUM_FLUTTER_VERSION: '3.27.4'
+  MINIMUM_FLUTTER_VERSION: '3.44.0'
 
 jobs:
   analyze:

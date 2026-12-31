@@ -11,8 +11,8 @@ library;
 import 'dart:math';
 
 import 'package:extended_image/extended_image.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:wechat_assets_picker/wechat_assets_picker.dart';
 
@@ -93,8 +93,8 @@ class _InstaAssetPickerState extends State<InstaAssetPicker> {
       curve: Curves.easeInOut,
       height: entities.isNotEmpty
           ? isDisplayingDetail
-              ? 120.0
-              : 80.0
+                ? 120.0
+                : 80.0
           : 40.0,
       child: Column(
         children: <Widget>[
@@ -113,9 +113,7 @@ class _InstaAssetPickerState extends State<InstaAssetPicker> {
                 children: <Widget>[
                   Text(context.l10n.selectedAssetsText),
                   Container(
-                    margin: const EdgeInsets.symmetric(
-                      horizontal: 10.0,
-                    ),
+                    margin: const EdgeInsets.symmetric(horizontal: 10.0),
                     padding: const EdgeInsets.all(4.0),
                     decoration: const BoxDecoration(
                       shape: BoxShape.circle,
@@ -123,10 +121,7 @@ class _InstaAssetPickerState extends State<InstaAssetPicker> {
                     ),
                     child: Text(
                       '${entities.length}',
-                      style: const TextStyle(
-                        color: Colors.white,
-                        height: 1.0,
-                      ),
+                      style: const TextStyle(color: Colors.white, height: 1.0),
                     ),
                   ),
                   if (entities.isNotEmpty)
@@ -231,11 +226,7 @@ class _InstaAssetPickerState extends State<InstaAssetPicker> {
           borderRadius: BorderRadius.circular(4.0),
           color: theme.canvasColor.withOpacity(0.5),
         ),
-        child: Icon(
-          Icons.close,
-          color: theme.iconTheme.color,
-          size: 18.0,
-        ),
+        child: Icon(Icons.close, color: theme.iconTheme.color, size: 18.0),
       ),
     );
   }
@@ -250,9 +241,7 @@ class _InstaAssetPickerState extends State<InstaAssetPicker> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text(context.l10n.customPickerInstagramLayoutName),
-      ),
+      appBar: AppBar(title: Text(context.l10n.customPickerInstagramLayoutName)),
       body: Column(
         children: <Widget>[
           Expanded(
@@ -295,9 +284,7 @@ final class InstaAssetPickerBuilder extends DefaultAssetPickerBuilderDelegate {
     super.textDelegate,
     super.locale,
     super.keepScrollOffset,
-  }) : super(
-          shouldRevertGrid: false,
-        );
+  }) : super(shouldRevertGrid: false);
 
   /// Save last position of the grid view scroll controller
   double _lastScrollOffset = 0.0;
@@ -307,8 +294,9 @@ final class InstaAssetPickerBuilder extends DefaultAssetPickerBuilderDelegate {
   double? _scrollTargetOffset;
 
   final ValueNotifier<double> _viewerPosition = ValueNotifier<double>(0);
-  final ValueNotifier<AssetEntity?> _previewAsset =
-      ValueNotifier<AssetEntity?>(null);
+  final ValueNotifier<AssetEntity?> _previewAsset = ValueNotifier<AssetEntity?>(
+    null,
+  );
 
   @override
   void dispose() {
@@ -322,16 +310,16 @@ final class InstaAssetPickerBuilder extends DefaultAssetPickerBuilderDelegate {
   /// The responsive height of the preview widget
   /// setup to not be bigger than half the screen height
   double previewHeight(BuildContext context) => min(
-        MediaQuery.sizeOf(context).width,
-        MediaQuery.sizeOf(context).height * 0.5,
-      );
+    MediaQuery.sizeOf(context).width,
+    MediaQuery.sizeOf(context).height * 0.5,
+  );
 
   /// Returns thumbnail [index] position in scroll view
   double indexPosition(BuildContext context, int index) {
     final int row = (index / gridCount).floor();
     final double size =
         (MediaQuery.sizeOf(context).width - itemSpacing * (gridCount - 1)) /
-            gridCount;
+        gridCount;
     return row * size + (row * itemSpacing);
   }
 
@@ -365,8 +353,8 @@ final class InstaAssetPickerBuilder extends DefaultAssetPickerBuilderDelegate {
     // preview the first of the list
     if (shouldDisplayAssets && p.selectedAssets.isEmpty) {
       WidgetsBinding.instance.addPostFrameCallback((_) async {
-        final List<AssetEntity>? list =
-            await p.currentPath?.path.getAssetListRange(start: 0, end: 1);
+        final List<AssetEntity>? list = await p.currentPath?.path
+            .getAssetListRange(start: 0, end: 1);
         if (list?.isNotEmpty ?? false) {
           _previewAsset.value = list!.first;
         }
@@ -428,11 +416,12 @@ final class InstaAssetPickerBuilder extends DefaultAssetPickerBuilderDelegate {
     double position,
     double reducedPosition,
   ) {
-    final bool isScrollUp = gridScrollController.position.userScrollDirection ==
+    final bool isScrollUp =
+        gridScrollController.position.userScrollDirection ==
         ScrollDirection.reverse;
     final bool isScrollDown =
         gridScrollController.position.userScrollDirection ==
-            ScrollDirection.forward;
+        ScrollDirection.forward;
 
     if (notification is ScrollEndNotification) {
       _lastEndScrollOffset = gridScrollController.offset;
@@ -461,7 +450,8 @@ final class InstaAssetPickerBuilder extends DefaultAssetPickerBuilderDelegate {
             previewHeight(context) - position &&
         position > reducedPosition) {
       // reduce viewer
-      _viewerPosition.value = previewHeight(context) -
+      _viewerPosition.value =
+          previewHeight(context) -
           (gridScrollController.offset - _lastEndScrollOffset) *
               _kScrollMultiplier;
     }
@@ -482,43 +472,45 @@ final class InstaAssetPickerBuilder extends DefaultAssetPickerBuilderDelegate {
       },
       child: ValueListenableBuilder<AssetEntity?>(
         valueListenable: _previewAsset,
-        builder: (BuildContext context, AssetEntity? previewAsset, __) =>
+        builder: (BuildContext context, AssetEntity? previewAsset, _) =>
             SizedBox(
-          width: MediaQuery.sizeOf(context).width,
-          height: previewHeight(context),
-          child: Selector<DefaultAssetPickerProvider, List<AssetEntity>>(
-            selector: (_, p) => p.selectedAssets,
-            builder: (_, selected, __) {
-              if (previewAsset == null && selected.isEmpty) {
-                return loadingIndicator(context);
-              }
+              width: MediaQuery.sizeOf(context).width,
+              height: previewHeight(context),
+              child: Selector<DefaultAssetPickerProvider, List<AssetEntity>>(
+                selector: (_, p) => p.selectedAssets,
+                builder: (_, selected, _) {
+                  if (previewAsset == null && selected.isEmpty) {
+                    return loadingIndicator(context);
+                  }
 
-              int effectiveIndex =
-                  selected.isEmpty ? 0 : selected.indexOf(selected.last);
-              if (previewAsset != null) {
-                effectiveIndex = selected.indexOf(previewAsset);
-              }
-              final assets = selected.isEmpty ? [previewAsset!] : selected;
+                  int effectiveIndex = selected.isEmpty
+                      ? 0
+                      : selected.indexOf(selected.last);
+                  if (previewAsset != null) {
+                    effectiveIndex = selected.indexOf(previewAsset);
+                  }
+                  final assets = selected.isEmpty ? [previewAsset!] : selected;
 
-              return AssetPickerViewer<
-                  AssetEntity,
-                  AssetPathEntity,
-                  AssetPickerViewerProvider<AssetEntity>,
-                  InstaAssetPickerViewerBuilder>(
-                builder: InstaAssetPickerViewerBuilder(
-                  currentIndex: effectiveIndex == -1 ? 0 : effectiveIndex,
-                  previewAssets: assets,
-                  themeData: theme,
-                  selectorProvider: provider,
-                  selectPredicate: selectPredicate,
-                  selectedAssets: assets,
-                  onPreviewChanged: (int index) =>
-                      _previewAsset.value = assets[index],
-                ),
-              );
-            },
-          ),
-        ),
+                  return AssetPickerViewer<
+                    AssetEntity,
+                    AssetPathEntity,
+                    AssetPickerViewerProvider<AssetEntity>,
+                    InstaAssetPickerViewerBuilder
+                  >(
+                    builder: InstaAssetPickerViewerBuilder(
+                      currentIndex: effectiveIndex == -1 ? 0 : effectiveIndex,
+                      previewAssets: assets,
+                      themeData: theme,
+                      selectorProvider: provider,
+                      selectPredicate: selectPredicate,
+                      selectedAssets: assets,
+                      onPreviewChanged: (int index) =>
+                          _previewAsset.value = assets[index],
+                    ),
+                  );
+                },
+              ),
+            ),
       ),
     );
   }
@@ -538,7 +530,8 @@ final class InstaAssetPickerBuilder extends DefaultAssetPickerBuilderDelegate {
     appBarPreferredSize ??= appBar(context).preferredSize;
     final double appBarHeight = appBarPreferredSize!.height;
     // height of appbar + viewer + path selector row
-    final double topWidgetHeight = previewHeight(context) +
+    final double topWidgetHeight =
+        previewHeight(context) +
         appBarHeight +
         _kPathSelectorRowHeight +
         MediaQuery.paddingOf(context).top;
@@ -551,17 +544,23 @@ final class InstaAssetPickerBuilder extends DefaultAssetPickerBuilderDelegate {
           // the top position when the viewer is reduced
           final double topReducedPosition =
               -(previewHeight(context) - _kReducedViewerHeight + appBarHeight);
-          position =
-              position.clamp(topReducedPosition, _kExtendedViewerPosition);
+          position = position.clamp(
+            topReducedPosition,
+            _kExtendedViewerPosition,
+          );
           // opacity is calculated based on the position of the viewer
-          final double opacity =
-              ((position / -topReducedPosition) + 1).clamp(0.4, 1.0);
-          final Duration animationDuration = position == topReducedPosition ||
+          final double opacity = ((position / -topReducedPosition) + 1).clamp(
+            0.4,
+            1.0,
+          );
+          final Duration animationDuration =
+              position == topReducedPosition ||
                   position == _kExtendedViewerPosition
               ? const Duration(milliseconds: 250)
               : Duration.zero;
 
-          double gridHeight = MediaQuery.sizeOf(context).height -
+          double gridHeight =
+              MediaQuery.sizeOf(context).height -
               appBarHeight -
               _kReducedViewerHeight;
           // when not assets are displayed, compute the exact height to show the loader
@@ -585,11 +584,11 @@ final class InstaAssetPickerBuilder extends DefaultAssetPickerBuilderDelegate {
                   child: NotificationListener<ScrollNotification>(
                     onNotification: (ScrollNotification notification) =>
                         _handleScroll(
-                      context,
-                      notification,
-                      position,
-                      topReducedPosition,
-                    ),
+                          context,
+                          notification,
+                          position,
+                          topReducedPosition,
+                        ),
                     child: _buildGrid(context),
                   ),
                 ),
@@ -647,7 +646,7 @@ final class InstaAssetPickerBuilder extends DefaultAssetPickerBuilderDelegate {
   Widget _buildListAlbums(BuildContext context) {
     appBarPreferredSize ??= appBar(context).preferredSize;
     return Consumer<DefaultAssetPickerProvider>(
-      builder: (context, provider, __) {
+      builder: (context, provider, _) {
         if (isAppleOS(context)) {
           return pathEntityListWidget(context);
         }
@@ -655,7 +654,7 @@ final class InstaAssetPickerBuilder extends DefaultAssetPickerBuilderDelegate {
         // NOTE: fix position on android, quite hacky could be optimized
         return ValueListenableBuilder<bool>(
           valueListenable: isSwitchingPath,
-          builder: (_, bool isSwitchingPath, __) => Transform.translate(
+          builder: (_, bool isSwitchingPath, _) => Transform.translate(
             offset: isSwitchingPath
                 ? Offset(
                     0,
@@ -663,9 +662,7 @@ final class InstaAssetPickerBuilder extends DefaultAssetPickerBuilderDelegate {
                         MediaQuery.paddingOf(context).top,
                   )
                 : Offset.zero,
-            child: Stack(
-              children: <Widget>[pathEntityListWidget(context)],
-            ),
+            child: Stack(children: <Widget>[pathEntityListWidget(context)]),
           ),
         );
       },
@@ -675,7 +672,7 @@ final class InstaAssetPickerBuilder extends DefaultAssetPickerBuilderDelegate {
   Widget _buildGrid(BuildContext context) {
     appBarPreferredSize ??= appBar(context).preferredSize;
     return Consumer<DefaultAssetPickerProvider>(
-      builder: (context, p, __) {
+      builder: (context, p, _) {
         final hasAssetsToDisplay = p.hasAssetsToDisplay;
         final shouldBuildSpecialItems = assetsGridSpecialItemsFinalized(
           context: context,
@@ -691,9 +688,7 @@ final class InstaAssetPickerBuilder extends DefaultAssetPickerBuilderDelegate {
           child: shouldDisplayAssets
               ? MediaQuery(
                   data: MediaQuery.of(context).copyWith(
-                    padding: EdgeInsets.only(
-                      top: -appBarPreferredSize!.height,
-                    ),
+                    padding: EdgeInsets.only(top: -appBarPreferredSize!.height),
                   ),
                   child: RepaintBoundary(child: assetsGridBuilder(context)),
                 )
@@ -739,34 +734,34 @@ final class InstaAssetPickerBuilder extends DefaultAssetPickerBuilderDelegate {
       valueListenable: _previewAsset,
       builder:
           (BuildContext context, AssetEntity? previewAsset, Widget? child) {
-        final bool isPreview = asset == _previewAsset.value;
+            final bool isPreview = asset == _previewAsset.value;
 
-        return Positioned.fill(
-          child: GestureDetector(
-            onTap: isPreviewEnabled
-                ? () => viewAsset(context, index, asset)
-                : null,
-            child: AnimatedContainer(
-              duration: switchingPathDuration,
-              padding: const EdgeInsets.all(4),
-              color: isPreview
-                  ? theme.unselectedWidgetColor.withOpacity(.5)
-                  : theme.colorScheme.surface.withOpacity(.1),
-              child: Align(
-                alignment: AlignmentDirectional.topEnd,
-                child: isSelected && !isSingleAssetMode
-                    ? GestureDetector(
-                        behavior: HitTestBehavior.opaque,
-                        onTap: () =>
-                            selectAsset(context, asset, index, isSelected),
-                        child: innerSelector,
-                      )
-                    : innerSelector,
+            return Positioned.fill(
+              child: GestureDetector(
+                onTap: isPreviewEnabled
+                    ? () => viewAsset(context, index, asset)
+                    : null,
+                child: AnimatedContainer(
+                  duration: switchingPathDuration,
+                  padding: const EdgeInsets.all(4),
+                  color: isPreview
+                      ? theme.unselectedWidgetColor.withOpacity(.5)
+                      : theme.colorScheme.surface.withOpacity(.1),
+                  child: Align(
+                    alignment: AlignmentDirectional.topEnd,
+                    child: isSelected && !isSingleAssetMode
+                        ? GestureDetector(
+                            behavior: HitTestBehavior.opaque,
+                            onTap: () =>
+                                selectAsset(context, asset, index, isSelected),
+                            child: innerSelector,
+                          )
+                        : innerSelector,
+                  ),
+                ),
               ),
-            ),
-          ),
-        );
-      },
+            );
+          },
     );
   }
 

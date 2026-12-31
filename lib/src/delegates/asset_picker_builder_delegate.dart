@@ -8,9 +8,9 @@ import 'dart:typed_data' show Uint8List;
 import 'dart:ui' as ui;
 
 import 'package:flutter/gestures.dart' show TapGestureRecognizer;
-import 'package:flutter/material.dart' hide Path;
 import 'package:flutter/semantics.dart' show OrdinalSortKey;
 import 'package:flutter/services.dart' show MethodCall, SystemUiOverlayStyle;
+import 'package:material_ui/material_ui.dart' hide Path;
 import 'package:photo_manager/photo_manager.dart';
 import 'package:photo_manager_image_provider/photo_manager_image_provider.dart';
 import 'package:provider/provider.dart' show Consumer, ReadContext, Selector;
@@ -56,14 +56,15 @@ abstract class AssetPickerBuilderDelegate<Asset, Path> {
     Color? themeColor,
     AssetPickerTextDelegate? textDelegate,
     Locale? locale,
-  })  : assert(gridCount > 0, 'gridCount must be greater than 0.'),
-        assert(
-          pickerTheme == null || themeColor == null,
-          'Theme and theme color cannot be set at the same time.',
-        ),
-        themeColor = pickerTheme?.colorScheme.secondary ??
-            themeColor ??
-            defaultThemeColorWeChat {
+  }) : assert(gridCount > 0, 'gridCount must be greater than 0.'),
+       assert(
+         pickerTheme == null || themeColor == null,
+         'Theme and theme color cannot be set at the same time.',
+       ),
+       themeColor =
+           pickerTheme?.colorScheme.secondary ??
+           themeColor ??
+           defaultThemeColorWeChat {
     Singleton.textDelegate =
         textDelegate ?? assetPickerTextDelegateFromLocale(locale);
   }
@@ -157,17 +158,17 @@ abstract class AssetPickerBuilderDelegate<Asset, Path> {
   /// The color for interactive texts.
   /// 可交互的文字的颜色
   Color interactiveTextColor(BuildContext context) => Color.lerp(
-        context.iconTheme.color?.withOpacity(.7) ?? Colors.white,
-        Colors.blueAccent,
-        0.4,
-      )!;
+    context.iconTheme.color?.withOpacity(.7) ?? Colors.white,
+    Colors.blueAccent,
+    0.4,
+  )!;
 
   /// Whether the current platform is Apple OS.
   /// 当前平台是否苹果系列系统 (iOS & MacOS)
   bool isAppleOS(BuildContext context) => switch (context.theme.platform) {
-        TargetPlatform.iOS || TargetPlatform.macOS => true,
-        _ => false,
-      };
+    TargetPlatform.iOS || TargetPlatform.macOS => true,
+    _ => false,
+  };
 
   /// Whether the picker is under the single asset mode.
   /// 选择器是否为单选模式
@@ -226,9 +227,12 @@ abstract class AssetPickerBuilderDelegate<Asset, Path> {
   /// 保留一个 `initState` 方法与 [State] 同步。
   @mustCallSuper
   void initState(
-    covariant AssetPickerState<Asset, Path,
-            AssetPickerBuilderDelegate<Asset, Path>>
-        state,
+    covariant AssetPickerState<
+      Asset,
+      Path,
+      AssetPickerBuilderDelegate<Asset, Path>
+    >
+    state,
   ) {}
 
   /// Keep a `dispose` method to sync with [State].
@@ -302,11 +306,7 @@ abstract class AssetPickerBuilderDelegate<Asset, Path> {
 
   /// Animated backdrop widget for items.
   /// 部件选中时的动画遮罩部件
-  Widget selectedBackdrop(
-    BuildContext context,
-    int index,
-    Asset asset,
-  );
+  Widget selectedBackdrop(BuildContext context, int index, Asset asset);
 
   /// Indicator for assets selected status.
   /// 资源是否已选的指示器
@@ -326,8 +326,7 @@ abstract class AssetPickerBuilderDelegate<Asset, Path> {
     required List<Asset> assets,
     required List<SpecialItemFinalized> specialItemsFinalized,
     int placeholderCount = 0,
-  }) =>
-      null;
+  }) => null;
 
   /// The function which return items count for the assets' grid.
   /// 为资源列表提供内容数量计算的方法
@@ -447,19 +446,11 @@ abstract class AssetPickerBuilderDelegate<Asset, Path> {
 
   /// The item builder for audio type of asset.
   /// 音频资源的部件构建
-  Widget audioItemBuilder(
-    BuildContext context,
-    int index,
-    Asset asset,
-  );
+  Widget audioItemBuilder(BuildContext context, int index, Asset asset);
 
   /// The item builder for images and video type of asset.
   /// 图片和视频资源的部件构建
-  Widget imageAndVideoItemBuilder(
-    BuildContext context,
-    int index,
-    Asset asset,
-  );
+  Widget imageAndVideoItemBuilder(BuildContext context, int index, Asset asset);
 
   /// Preview button to preview selected assets.
   /// 预览已选资源的按钮
@@ -563,11 +554,9 @@ abstract class AssetPickerBuilderDelegate<Asset, Path> {
   /// 当资源无法被选中时的遮罩
   Widget itemBannedIndicator(BuildContext context, Asset asset) {
     return Consumer<AssetPickerProvider<Asset, Path>>(
-      builder: (_, AssetPickerProvider<Asset, Path> p, __) {
+      builder: (_, AssetPickerProvider<Asset, Path> p, _) {
         if (!p.selectedAssets.contains(asset) && p.selectedMaximumAssets) {
-          return Container(
-            color: theme.colorScheme.surface.withOpacity(.85),
-          );
+          return Container(color: theme.colorScheme.surface.withOpacity(.85));
         }
         return const SizedBox.shrink();
       },
@@ -628,17 +617,12 @@ abstract class AssetPickerBuilderDelegate<Asset, Path> {
         child: Row(
           children: <Widget>[
             const SizedBox(width: 5),
-            Icon(
-              Icons.warning,
-              color: Colors.orange[400]!.withOpacity(.8),
-            ),
+            Icon(Icons.warning, color: Colors.orange[400]!.withOpacity(.8)),
             const SizedBox(width: 15),
             Expanded(
               child: ScaleText(
                 textDelegate.accessAllTip,
-                style: context.textTheme.bodySmall?.copyWith(
-                  fontSize: 14,
-                ),
+                style: context.textTheme.bodySmall?.copyWith(fontSize: 14),
                 semanticsLabel: semanticsTextDelegate.accessAllTip,
               ),
             ),
@@ -659,9 +643,9 @@ abstract class AssetPickerBuilderDelegate<Asset, Path> {
       if (isPermissionLimited) accessLimitedBottomTip(context),
       Container(
         height: bottomActionBarHeight + context.bottomPadding,
-        padding: const EdgeInsets.symmetric(horizontal: 20).copyWith(
-          bottom: context.bottomPadding,
-        ),
+        padding: const EdgeInsets.symmetric(
+          horizontal: 20,
+        ).copyWith(bottom: context.bottomPadding),
         color: theme.bottomAppBarTheme.color?.withOpacity(
           theme.bottomAppBarTheme.color!.opacity *
               (isAppleOS(context) ? .9 : 1),
@@ -678,10 +662,7 @@ abstract class AssetPickerBuilderDelegate<Asset, Path> {
     if (children.isEmpty) {
       return const SizedBox.shrink();
     }
-    Widget child = Column(
-      mainAxisSize: MainAxisSize.min,
-      children: children,
-    );
+    Widget child = Column(mainAxisSize: MainAxisSize.min, children: children);
     if (isAppleOS(context)) {
       child = ClipRect(
         child: BackdropFilter(
@@ -757,9 +738,7 @@ abstract class AssetPickerBuilderDelegate<Asset, Path> {
       height: appBarItemHeight * 1.25,
       padding: const EdgeInsets.symmetric(horizontal: 24),
       color: themeColor,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(5),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
       onPressed: PhotoManager.openSetting,
       materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
       child: ScaleText(
@@ -786,7 +765,7 @@ abstract class AssetPickerBuilderDelegate<Asset, Path> {
     return ValueListenableBuilder2<PermissionState, bool>(
       firstNotifier: permissionNotifier,
       secondNotifier: permissionOverlayDisplay,
-      builder: (_, PermissionState ps, bool isDisplay, __) {
+      builder: (_, PermissionState ps, bool isDisplay, _) {
         if (ps.isAuth || !isDisplay) {
           return const SizedBox.shrink();
         }
@@ -803,9 +782,7 @@ abstract class AssetPickerBuilderDelegate<Asset, Path> {
                   goToSettingsButton,
                   SizedBox(height: size.height / 18),
                   accessLimitedButton,
-                  SizedBox(
-                    height: math.max(padding.bottom, 24.0),
-                  ),
+                  SizedBox(height: math.max(padding.bottom, 24.0)),
                 ],
               ),
             ),
@@ -950,9 +927,12 @@ class DefaultAssetPickerBuilderDelegate<T extends DefaultAssetPickerProvider>
 
   @override
   void initState(
-    covariant AssetPickerState<AssetEntity, AssetPathEntity,
-            DefaultAssetPickerBuilderDelegate>
-        state,
+    covariant AssetPickerState<
+      AssetEntity,
+      AssetPathEntity,
+      DefaultAssetPickerBuilderDelegate
+    >
+    state,
   ) {
     super.initState(state);
     presentLimitedTapGestureRecognizer = TapGestureRecognizer()
@@ -1071,8 +1051,8 @@ class DefaultAssetPickerBuilderDelegate<T extends DefaultAssetPickerProvider>
           updateIds.map((id) async {
             final i = provider.currentAssets.indexWhere((e) => e.id == id);
             if (i != -1) {
-              final asset =
-                  await provider.currentAssets[i].obtainForNewProperties();
+              final asset = await provider.currentAssets[i]
+                  .obtainForNewProperties();
               provider.currentAssets[i] = asset!;
             }
           }),
@@ -1268,7 +1248,7 @@ class DefaultAssetPickerBuilderDelegate<T extends DefaultAssetPickerProvider>
     Widget gridLayout(BuildContext context) {
       return ValueListenableBuilder<bool>(
         valueListenable: isSwitchingPath,
-        builder: (_, bool isSwitchingPath, __) => Semantics(
+        builder: (_, bool isSwitchingPath, _) => Semantics(
           excludeSemantics: isSwitchingPath,
           child: RepaintBoundary(
             child: Stack(
@@ -1479,8 +1459,9 @@ class DefaultAssetPickerBuilderDelegate<T extends DefaultAssetPickerProvider>
                       physics: const AlwaysScrollableScrollPhysics(),
                       controller: gridScrollController,
                       anchor: anchor,
-                      center:
-                          gridRevert && !onlyOneScreen ? gridRevertKey : null,
+                      center: gridRevert && !onlyOneScreen
+                          ? gridRevertKey
+                          : null,
                       slivers: <Widget>[
                         if (isAppleOS(context))
                           SliverGap.v(
@@ -1644,8 +1625,7 @@ class DefaultAssetPickerBuilderDelegate<T extends DefaultAssetPickerProvider>
     final AssetEntity asset = currentAssets.elementAt(currentIndex);
     final Widget builder = switch (asset.type) {
       AssetType.image ||
-      AssetType.video =>
-        imageAndVideoItemBuilder(context, currentIndex, asset),
+      AssetType.video => imageAndVideoItemBuilder(context, currentIndex, asset),
       AssetType.audio => audioItemBuilder(context, currentIndex, asset),
       AssetType.other => const SizedBox.shrink(),
     };
@@ -1690,8 +1670,9 @@ class DefaultAssetPickerBuilderDelegate<T extends DefaultAssetPickerProvider>
       valueListenable: isSwitchingPath,
       builder: (_, bool isSwitchingPath, Widget? child) {
         return Consumer<T>(
-          builder: (_, T p, __) {
-            final bool isBanned = (!p.selectedAssets.contains(asset) &&
+          builder: (_, T p, _) {
+            final bool isBanned =
+                (!p.selectedAssets.contains(asset) &&
                     p.selectedMaximumAssets) ||
                 (isWeChatMoment &&
                     asset.type == AssetType.video &&
@@ -1718,7 +1699,8 @@ class DefaultAssetPickerBuilderDelegate<T extends DefaultAssetPickerProvider>
               focusable: !isSwitchingPath,
               label: labels.join(', '),
               hidden: isSwitchingPath,
-              image: asset.type == AssetType.image ||
+              image:
+                  asset.type == AssetType.image ||
                   asset.type == AssetType.video,
               onTap: () {
                 selectAsset(context, asset, index, isSelected);
@@ -1732,22 +1714,27 @@ class DefaultAssetPickerBuilderDelegate<T extends DefaultAssetPickerProvider>
               onLongPressHint: semanticsTextDelegate.sActionPreviewHint,
               selected: isSelected,
               sortKey: OrdinalSortKey(
-                assetGridItemSemanticIndex(index, specialItemsFinalized)
-                    .toDouble(),
+                assetGridItemSemanticIndex(
+                  index,
+                  specialItemsFinalized,
+                ).toDouble(),
                 name: 'GridItem',
               ),
               value: selectedIndex > 0 ? '$selectedIndex' : null,
               child: GestureDetector(
                 // Regression https://github.com/flutter/flutter/issues/35112.
-                onLongPress: isPreviewEnabled &&
+                onLongPress:
+                    isPreviewEnabled &&
                         MediaQuery.accessibleNavigationOf(context)
                     ? () {
                         viewAsset(context, index, asset);
                       }
                     : null,
                 child: IndexedSemantics(
-                  index:
-                      assetGridItemSemanticIndex(index, specialItemsFinalized),
+                  index: assetGridItemSemanticIndex(
+                    index,
+                    specialItemsFinalized,
+                  ),
                   child: child,
                 ),
               ),
@@ -1805,10 +1792,9 @@ class DefaultAssetPickerBuilderDelegate<T extends DefaultAssetPickerProvider>
             Duration(seconds: asset.duration),
           ),
           style: const TextStyle(fontSize: 16),
-          semanticsLabel: '${semanticsTextDelegate.sNameDurationLabel}: '
-              '${semanticsTextDelegate.durationIndicatorBuilder(
-            Duration(seconds: asset.duration),
-          )}',
+          semanticsLabel:
+              '${semanticsTextDelegate.sNameDurationLabel}: '
+              '${semanticsTextDelegate.durationIndicatorBuilder(Duration(seconds: asset.duration))}',
         ),
       ),
     );
@@ -1854,7 +1840,7 @@ class DefaultAssetPickerBuilderDelegate<T extends DefaultAssetPickerProvider>
   @override
   Widget confirmButton(BuildContext context) {
     return Consumer<T>(
-      builder: (_, T p, __) {
+      builder: (_, T p, _) {
         final bool isSelectedNotEmpty = p.isSelectedNotEmpty;
         final bool shouldAllowConfirm =
             isSelectedNotEmpty || p.previousSelectedAssets.isNotEmpty;
@@ -1864,9 +1850,7 @@ class DefaultAssetPickerBuilderDelegate<T extends DefaultAssetPickerProvider>
           padding: const EdgeInsets.symmetric(horizontal: 12),
           color: theme.colorScheme.secondary,
           disabledColor: theme.splashColor,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(3),
-          ),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(3)),
           onPressed: shouldAllowConfirm
               ? () {
                   Navigator.maybeOf(context)?.maybePop(p.selectedAssets);
@@ -1876,7 +1860,7 @@ class DefaultAssetPickerBuilderDelegate<T extends DefaultAssetPickerProvider>
           child: ScaleText(
             isSelectedNotEmpty && !isSingleAssetMode
                 ? '${textDelegate.confirm}'
-                    ' (${p.selectedAssets.length}/${p.maxAssets})'
+                      ' (${p.selectedAssets.length}/${p.maxAssets})'
                 : textDelegate.confirm,
             style: TextStyle(
               color: shouldAllowConfirm
@@ -1887,7 +1871,7 @@ class DefaultAssetPickerBuilderDelegate<T extends DefaultAssetPickerProvider>
             ),
             semanticsLabel: isSelectedNotEmpty && !isSingleAssetMode
                 ? '${semanticsTextDelegate.confirm}'
-                    ' (${p.selectedAssets.length}/${p.maxAssets})'
+                      ' (${p.selectedAssets.length}/${p.maxAssets})'
                 : semanticsTextDelegate.confirm,
           ),
         );
@@ -1969,7 +1953,7 @@ class DefaultAssetPickerBuilderDelegate<T extends DefaultAssetPickerProvider>
   Widget pathEntityListBackdrop(BuildContext context) {
     return ValueListenableBuilder<bool>(
       valueListenable: isSwitchingPath,
-      builder: (_, bool isSwitchingPath, __) => Positioned.fill(
+      builder: (_, bool isSwitchingPath, _) => Positioned.fill(
         child: IgnorePointer(
           ignoring: !isSwitchingPath,
           child: ExcludeSemantics(
@@ -2016,7 +2000,8 @@ class DefaultAssetPickerBuilderDelegate<T extends DefaultAssetPickerProvider>
                 ),
                 child: Container(
                   constraints: BoxConstraints(
-                    maxHeight: MediaQuery.sizeOf(context).height *
+                    maxHeight:
+                        MediaQuery.sizeOf(context).height *
                         (isAppleOS(context) ? .6 : .8),
                   ),
                   color: theme.colorScheme.surface,
@@ -2032,7 +2017,8 @@ class DefaultAssetPickerBuilderDelegate<T extends DefaultAssetPickerProvider>
             ValueListenableBuilder<PermissionState>(
               valueListenable: permissionNotifier,
               builder: (_, PermissionState ps, Widget? child) => Semantics(
-                label: '${semanticsTextDelegate.viewingLimitedAssetsTip}, '
+                label:
+                    '${semanticsTextDelegate.viewingLimitedAssetsTip}, '
                     '${semanticsTextDelegate.changeAccessibleLimitedAssets}',
                 button: true,
                 onTap: PhotoManager.presentLimited,
@@ -2049,11 +2035,10 @@ class DefaultAssetPickerBuilderDelegate<T extends DefaultAssetPickerProvider>
                 child: Text.rich(
                   TextSpan(
                     children: <TextSpan>[
+                      TextSpan(text: textDelegate.viewingLimitedAssetsTip),
                       TextSpan(
-                        text: textDelegate.viewingLimitedAssetsTip,
-                      ),
-                      TextSpan(
-                        text: ' '
+                        text:
+                            ' '
                             '${textDelegate.changeAccessibleLimitedAssets}',
                         style: TextStyle(color: interactiveTextColor(context)),
                         recognizer: presentLimitedTapGestureRecognizer,
@@ -2067,19 +2052,17 @@ class DefaultAssetPickerBuilderDelegate<T extends DefaultAssetPickerProvider>
             Flexible(
               child: Selector<T, List<PathWrapper<AssetPathEntity>>>(
                 selector: (_, T p) => p.paths,
-                builder: (_, List<PathWrapper<AssetPathEntity>> paths, __) {
-                  final filtered =
-                      paths.where((p) => p.assetCount != 0).toList();
+                builder: (_, List<PathWrapper<AssetPathEntity>> paths, _) {
+                  final filtered = paths
+                      .where((p) => p.assetCount != 0)
+                      .toList();
                   return ListView.separated(
                     padding: const EdgeInsetsDirectional.only(top: 1),
                     shrinkWrap: true,
                     itemCount: filtered.length,
-                    itemBuilder: (BuildContext c, int i) => pathEntityWidget(
-                      context: c,
-                      list: filtered,
-                      index: i,
-                    ),
-                    separatorBuilder: (_, __) => Container(
+                    itemBuilder: (BuildContext c, int i) =>
+                        pathEntityWidget(context: c, list: filtered, index: i),
+                    separatorBuilder: (_, _) => Container(
                       margin: const EdgeInsetsDirectional.only(start: 60),
                       height: 1,
                       color: theme.canvasColor,
@@ -2096,18 +2079,11 @@ class DefaultAssetPickerBuilderDelegate<T extends DefaultAssetPickerProvider>
 
   @override
   Widget pathEntitySelector(BuildContext context) {
-    Widget pathText(
-      BuildContext context,
-      String text,
-      String semanticsText,
-    ) {
+    Widget pathText(BuildContext context, String text, String semanticsText) {
       return Flexible(
         child: ScaleText(
           text,
-          style: const TextStyle(
-            fontSize: 17,
-            fontWeight: FontWeight.normal,
-          ),
+          style: const TextStyle(fontSize: 17, fontWeight: FontWeight.normal),
           maxLines: 1,
           overflow: TextOverflow.fade,
           maxScaleFactor: 1.2,
@@ -2234,7 +2210,7 @@ class DefaultAssetPickerBuilderDelegate<T extends DefaultAssetPickerProvider>
     }
     return Selector<T, PathWrapper<AssetPathEntity>?>(
       selector: (_, T p) => p.currentPath,
-      builder: (_, PathWrapper<AssetPathEntity>? currentWrapper, __) {
+      builder: (_, PathWrapper<AssetPathEntity>? currentWrapper, _) {
         final bool isSelected = currentWrapper?.path == pathEntity;
         return Semantics(
           label: labelBuffer.toString(),
@@ -2299,7 +2275,7 @@ class DefaultAssetPickerBuilderDelegate<T extends DefaultAssetPickerProvider>
       builder: (_, T p, Widget? child) {
         return ValueListenableBuilder<bool>(
           valueListenable: isSwitchingPath,
-          builder: (_, bool isSwitchingPath, __) => Semantics(
+          builder: (_, bool isSwitchingPath, _) => Semantics(
             enabled: p.isSelectedNotEmpty,
             focusable: !isSwitchingPath,
             hidden: isSwitchingPath,
@@ -2309,7 +2285,7 @@ class DefaultAssetPickerBuilderDelegate<T extends DefaultAssetPickerProvider>
         );
       },
       child: Consumer<T>(
-        builder: (context, T p, __) => GestureDetector(
+        builder: (context, T p, _) => GestureDetector(
           onTap: p.isSelectedNotEmpty
               ? () {
                   viewAsset(context, null, p.selectedAssets.first);
@@ -2317,7 +2293,7 @@ class DefaultAssetPickerBuilderDelegate<T extends DefaultAssetPickerProvider>
               : null,
           child: Selector<T, String>(
             selector: (_, T p) => p.selectedDescriptions,
-            builder: (BuildContext c, __, ___) => Padding(
+            builder: (BuildContext c, _, _) => Padding(
               padding: const EdgeInsets.symmetric(vertical: 12),
               child: ScaleText(
                 '${textDelegate.preview}'
@@ -2329,7 +2305,8 @@ class DefaultAssetPickerBuilderDelegate<T extends DefaultAssetPickerProvider>
                   fontSize: 17,
                 ),
                 maxScaleFactor: 1.2,
-                semanticsLabel: '${semanticsTextDelegate.preview}'
+                semanticsLabel:
+                    '${semanticsTextDelegate.preview}'
                     '${p.isSelectedNotEmpty ? ' (${p.selectedAssets.length})' : ''}',
               ),
             ),
@@ -2342,16 +2319,14 @@ class DefaultAssetPickerBuilderDelegate<T extends DefaultAssetPickerProvider>
   @override
   Widget itemBannedIndicator(BuildContext context, AssetEntity asset) {
     return Consumer<T>(
-      builder: (_, T p, __) {
+      builder: (_, T p, _) {
         final bool isDisabled =
             (!p.selectedAssets.contains(asset) && p.selectedMaximumAssets) ||
-                (isWeChatMoment &&
-                    asset.type == AssetType.video &&
-                    p.selectedAssets.isNotEmpty);
+            (isWeChatMoment &&
+                asset.type == AssetType.video &&
+                p.selectedAssets.isNotEmpty);
         if (isDisabled) {
-          return Container(
-            color: theme.colorScheme.surface.withOpacity(.85),
-          );
+          return Container(color: theme.colorScheme.surface.withOpacity(.85));
         }
         return const SizedBox.shrink();
       },
@@ -2365,7 +2340,7 @@ class DefaultAssetPickerBuilderDelegate<T extends DefaultAssetPickerProvider>
     final Duration duration = switchingPathDuration * 0.75;
     return Selector<T, String>(
       selector: (_, T p) => p.selectedDescriptions,
-      builder: (BuildContext context, String descriptions, __) {
+      builder: (BuildContext context, String descriptions, _) {
         final bool selected = descriptions.contains(asset.toString());
         final Widget innerSelector = AnimatedContainer(
           duration: duration,
@@ -2386,8 +2361,9 @@ class DefaultAssetPickerBuilderDelegate<T extends DefaultAssetPickerProvider>
             child: AnimatedSwitcher(
               duration: duration,
               reverseDuration: duration,
-              child:
-                  selected ? const Icon(Icons.check) : const SizedBox.shrink(),
+              child: selected
+                  ? const Icon(Icons.check)
+                  : const SizedBox.shrink(),
             ),
           ),
         );
@@ -2407,11 +2383,7 @@ class DefaultAssetPickerBuilderDelegate<T extends DefaultAssetPickerProvider>
           ),
         );
         if (isPreviewEnabled) {
-          return PositionedDirectional(
-            top: 0,
-            end: 0,
-            child: selectorWidget,
-          );
+          return PositionedDirectional(top: 0, end: 0, child: selectorWidget);
         }
         return selectorWidget;
       },
@@ -2430,7 +2402,7 @@ class DefaultAssetPickerBuilderDelegate<T extends DefaultAssetPickerProvider>
               }
             : null,
         child: Consumer<T>(
-          builder: (_, T p, __) {
+          builder: (_, T p, _) {
             final int index = p.selectedAssets.indexOf(asset);
             final bool selected = index != -1;
             return AnimatedContainer(
@@ -2505,10 +2477,10 @@ class DefaultAssetPickerBuilderDelegate<T extends DefaultAssetPickerProvider>
                   ),
                   maxLines: 1,
                   maxScaleFactor: 1.2,
-                  semanticsLabel:
-                      semanticsTextDelegate.durationIndicatorBuilder(
-                    Duration(seconds: asset.duration),
-                  ),
+                  semanticsLabel: semanticsTextDelegate
+                      .durationIndicatorBuilder(
+                        Duration(seconds: asset.duration),
+                      ),
                 ),
               ),
             ),
@@ -2532,24 +2504,20 @@ class DefaultAssetPickerBuilderDelegate<T extends DefaultAssetPickerProvider>
         PhotoManager.openSetting();
       },
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 10)
-            .add(EdgeInsets.only(bottom: bottomPadding)),
+        padding: const EdgeInsets.symmetric(
+          horizontal: 10,
+        ).add(EdgeInsets.only(bottom: bottomPadding)),
         height: permissionLimitedBarHeight + bottomPadding,
         color: theme.primaryColor.withOpacity(isAppleOS(context) ? 0.90 : 1),
         child: Row(
           children: <Widget>[
             const SizedBox(width: 5),
-            Icon(
-              Icons.warning,
-              color: Colors.orange[400]!.withOpacity(.8),
-            ),
+            Icon(Icons.warning, color: Colors.orange[400]!.withOpacity(.8)),
             const SizedBox(width: 15),
             Expanded(
               child: ScaleText(
                 textDelegate.accessAllTip,
-                style: context.textTheme.bodySmall?.copyWith(
-                  fontSize: 14,
-                ),
+                style: context.textTheme.bodySmall?.copyWith(fontSize: 14),
                 semanticsLabel: semanticsTextDelegate.accessAllTip,
               ),
             ),
@@ -2570,9 +2538,9 @@ class DefaultAssetPickerBuilderDelegate<T extends DefaultAssetPickerProvider>
       if (hasBottomActions)
         Container(
           height: bottomActionBarHeight + context.bottomPadding,
-          padding: const EdgeInsets.symmetric(horizontal: 20).copyWith(
-            bottom: context.bottomPadding,
-          ),
+          padding: const EdgeInsets.symmetric(
+            horizontal: 20,
+          ).copyWith(bottom: context.bottomPadding),
           color: theme.bottomAppBarTheme.color?.withOpacity(
             theme.bottomAppBarTheme.color!.opacity *
                 (isAppleOS(context) ? .9 : 1),
@@ -2590,10 +2558,7 @@ class DefaultAssetPickerBuilderDelegate<T extends DefaultAssetPickerProvider>
     if (children.isEmpty) {
       return const SizedBox.shrink();
     }
-    Widget child = Column(
-      mainAxisSize: MainAxisSize.min,
-      children: children,
-    );
+    Widget child = Column(mainAxisSize: MainAxisSize.min, children: children);
     if (isAppleOS(context)) {
       child = ClipRect(
         child: BackdropFilter(

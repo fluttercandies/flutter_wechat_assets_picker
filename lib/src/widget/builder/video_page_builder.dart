@@ -4,7 +4,7 @@
 
 import 'dart:io';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:photo_manager/photo_manager.dart';
 import 'package:video_player/video_player.dart';
 import 'package:wechat_picker_library/wechat_picker_library.dart';
@@ -27,8 +27,12 @@ class VideoPageBuilder extends StatefulWidget {
   /// 展示的资源
   final AssetEntity asset;
 
-  final AssetPickerViewerBuilderDelegate<AssetEntity, AssetPathEntity,
-      AssetPickerViewerProvider<AssetEntity>> delegate;
+  final AssetPickerViewerBuilderDelegate<
+    AssetEntity,
+    AssetPathEntity,
+    AssetPickerViewerProvider<AssetEntity>
+  >
+  delegate;
 
   /// Only previewing one video and with the [SpecialPickerType.wechatMoment].
   /// 是否处于 [SpecialPickerType.wechatMoment] 且只有一个视频
@@ -200,7 +204,7 @@ class _VideoPageBuilderState extends State<VideoPageBuilder> {
         if (!widget.hasOnlyOneVideoAndMoment)
           ValueListenableBuilder<bool>(
             valueListenable: isPlaying,
-            builder: (_, bool value, __) => GestureDetector(
+            builder: (_, bool value, _) => GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: value || MediaQuery.accessibleNavigationOf(context)
                   ? () {

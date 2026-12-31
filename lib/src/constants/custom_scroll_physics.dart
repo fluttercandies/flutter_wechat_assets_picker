@@ -6,9 +6,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/physics.dart' as physics show SpringDescription;
 
 class CustomBouncingScrollPhysics extends BouncingScrollPhysics {
-  const CustomBouncingScrollPhysics({
-    super.parent,
-  });
+  const CustomBouncingScrollPhysics({super.parent});
 
   @override
   CustomBouncingScrollPhysics applyTo(ScrollPhysics? ancestor) {
@@ -26,9 +24,7 @@ class CustomBouncingScrollPhysics extends BouncingScrollPhysics {
 }
 
 class CustomClampingScrollPhysics extends ClampingScrollPhysics {
-  const CustomClampingScrollPhysics({
-    super.parent,
-  });
+  const CustomClampingScrollPhysics({super.parent});
 
   @override
   CustomClampingScrollPhysics applyTo(ScrollPhysics? ancestor) {

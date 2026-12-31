@@ -3,7 +3,7 @@
 // in the LICENSE file.
 
 import 'package:extended_image/extended_image.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:photo_manager_image_provider/photo_manager_image_provider.dart';
 import 'package:wechat_picker_library/wechat_picker_library.dart';
 
@@ -33,10 +33,12 @@ class AssetEntityGridItemWidgetState extends State<AssetEntityGridItemBuilder> {
       fit: BoxFit.cover,
       loadStateChanged: (ExtendedImageState state) =>
           switch (state.extendedImageLoadState) {
-        LoadState.loading => const ColoredBox(color: Color(0x10ffffff)),
-        LoadState.completed => RepaintBoundary(child: state.completedWidget),
-        LoadState.failed => widget.failedItemBuilder(context),
-      },
+            LoadState.loading => const ColoredBox(color: Color(0x10ffffff)),
+            LoadState.completed => RepaintBoundary(
+              child: state.completedWidget,
+            ),
+            LoadState.failed => widget.failedItemBuilder(context),
+          },
     );
   }
 
