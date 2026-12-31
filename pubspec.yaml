@@ -47,7 +47,7 @@ dependency_overrides:
   wechat_picker_library:
     git:
       url: https://github.com/Ituking/flutter_wechat_picker_library.git
-      ref: 8eb85d37f333917a2e346bf6705618f2188b0969
+      ref: 9de4e463cfea78c97919d8bda4020340a4ae1de8
 
 flutter:
   assets:
