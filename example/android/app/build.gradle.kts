@@ -48,10 +48,6 @@ android {
         }
     }
 
-    kotlinOptions {
-        jvmTarget = JavaVersion.VERSION_17.toString()
-    }
-
     packaging {
         dex {
             useLegacyPackaging = true
@@ -84,6 +80,12 @@ android {
         getByName("release") {
             signingConfig = signingConfigs.getByName("forAll")
         }
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
     }
 }
 
