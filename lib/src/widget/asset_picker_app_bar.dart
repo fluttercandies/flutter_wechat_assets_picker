@@ -140,7 +140,8 @@ class AssetPickerAppBar extends StatelessWidget implements PreferredSizeWidget {
                     ? Alignment.center
                     : AlignmentDirectional.centerStart,
                 child: DefaultTextStyle(
-                  style: appBarTheme.titleTextStyle ??
+                  style:
+                      appBarTheme.titleTextStyle ??
                       theme.textTheme.titleLarge!.copyWith(fontSize: 23.0),
                   maxLines: 1,
                   softWrap: false,
@@ -195,13 +196,16 @@ class AssetPickerAppBar extends StatelessWidget implements PreferredSizeWidget {
     );
 
     // Set [SystemUiOverlayStyle] according to the brightness.
-    final Color effectiveBackgroundColor = backgroundColor ??
+    final Color effectiveBackgroundColor =
+        backgroundColor ??
         appBarTheme.backgroundColor ??
         theme.colorScheme.surface;
-    final Brightness effectiveBrightness = brightness ??
+    final Brightness effectiveBrightness =
+        brightness ??
         appBarTheme.systemOverlayStyle?.statusBarBrightness ??
         theme.brightness;
-    final overlayStyle = appBarTheme.systemOverlayStyle ??
+    final overlayStyle =
+        appBarTheme.systemOverlayStyle ??
         SystemUiOverlayStyle(
           statusBarColor: effectiveBackgroundColor,
           systemNavigationBarIconBrightness: Brightness.light,

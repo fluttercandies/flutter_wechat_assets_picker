@@ -83,10 +83,10 @@ class AssetPickerDelegate {
     );
     final AssetPickerPageRoute<List<AssetEntity>> route =
         pageRouteBuilder?.call(const SizedBox.shrink()) ??
-            AssetPickerPageRoute<List<AssetEntity>>(
-              builder: (_) => const SizedBox.shrink(),
-              settings: pageRouteSettings,
-            );
+        AssetPickerPageRoute<List<AssetEntity>>(
+          builder: (_) => const SizedBox.shrink(),
+          settings: pageRouteSettings,
+        );
     final DefaultAssetPickerProvider provider = DefaultAssetPickerProvider(
       maxAssets: pickerConfig.maxAssets,
       pageSize: pickerConfig.pageSize,
@@ -97,45 +97,51 @@ class AssetPickerDelegate {
       filterOptions: pickerConfig.filterOptions,
       initializeDelayDuration: route.transitionDuration,
     );
-    final picker = AssetPicker<AssetEntity, AssetPathEntity,
-        DefaultAssetPickerBuilderDelegate>(
-      key: key,
-      permissionRequestOption: permissionRequestOption,
-      builder: DefaultAssetPickerBuilderDelegate(
-        provider: provider,
-        initialPermission: ps,
-        gridCount: pickerConfig.gridCount,
-        pickerTheme: pickerConfig.pickerTheme,
-        gridThumbnailSize: pickerConfig.gridThumbnailSize,
-        previewThumbnailSize: pickerConfig.previewThumbnailSize,
-        specialPickerType: pickerConfig.specialPickerType,
-        specialItems: pickerConfig.specialItems,
-        loadingIndicatorBuilder: pickerConfig.loadingIndicatorBuilder,
-        selectPredicate: pickerConfig.selectPredicate,
-        shouldRevertGrid: pickerConfig.shouldRevertGrid,
-        limitedPermissionOverlayPredicate:
-            pickerConfig.limitedPermissionOverlayPredicate,
-        pathNameBuilder: pickerConfig.pathNameBuilder,
-        assetsChangeCallback: pickerConfig.assetsChangeCallback,
-        assetsChangeRefreshPredicate: pickerConfig.assetsChangeRefreshPredicate,
-        textDelegate: pickerConfig.textDelegate,
-        themeColor: pickerConfig.themeColor,
-        locale: Localizations.maybeLocaleOf(context),
-        shouldAutoplayPreview: pickerConfig.shouldAutoplayPreview,
-        dragToSelect: pickerConfig.dragToSelect,
-        enableLivePhoto: pickerConfig.enableLivePhoto,
-      ),
-    );
-    final List<AssetEntity>? result = await Navigator.maybeOf(
-      context,
-      rootNavigator: useRootNavigator,
-    )?.push<List<AssetEntity>>(
-      pageRouteBuilder?.call(picker) ??
-          AssetPickerPageRoute<List<AssetEntity>>(
-            builder: (_) => picker,
-            settings: pageRouteSettings,
+    final picker =
+        AssetPicker<
+          AssetEntity,
+          AssetPathEntity,
+          DefaultAssetPickerBuilderDelegate
+        >(
+          key: key,
+          permissionRequestOption: permissionRequestOption,
+          builder: DefaultAssetPickerBuilderDelegate(
+            provider: provider,
+            initialPermission: ps,
+            gridCount: pickerConfig.gridCount,
+            pickerTheme: pickerConfig.pickerTheme,
+            gridThumbnailSize: pickerConfig.gridThumbnailSize,
+            previewThumbnailSize: pickerConfig.previewThumbnailSize,
+            specialPickerType: pickerConfig.specialPickerType,
+            specialItems: pickerConfig.specialItems,
+            loadingIndicatorBuilder: pickerConfig.loadingIndicatorBuilder,
+            selectPredicate: pickerConfig.selectPredicate,
+            shouldRevertGrid: pickerConfig.shouldRevertGrid,
+            limitedPermissionOverlayPredicate:
+                pickerConfig.limitedPermissionOverlayPredicate,
+            pathNameBuilder: pickerConfig.pathNameBuilder,
+            assetsChangeCallback: pickerConfig.assetsChangeCallback,
+            assetsChangeRefreshPredicate:
+                pickerConfig.assetsChangeRefreshPredicate,
+            textDelegate: pickerConfig.textDelegate,
+            themeColor: pickerConfig.themeColor,
+            locale: Localizations.maybeLocaleOf(context),
+            shouldAutoplayPreview: pickerConfig.shouldAutoplayPreview,
+            dragToSelect: pickerConfig.dragToSelect,
+            enableLivePhoto: pickerConfig.enableLivePhoto,
           ),
-    );
+        );
+    final List<AssetEntity>? result =
+        await Navigator.maybeOf(
+          context,
+          rootNavigator: useRootNavigator,
+        )?.push<List<AssetEntity>>(
+          pageRouteBuilder?.call(picker) ??
+              AssetPickerPageRoute<List<AssetEntity>>(
+                builder: (_) => picker,
+                settings: pageRouteSettings,
+              ),
+        );
     return result;
   }
 
@@ -157,10 +163,11 @@ class AssetPickerDelegate {
   ///    during the picking process.
   /// {@endtemplate}
   Future<List<Asset>?> pickAssetsWithDelegate<
-      Asset,
-      Path,
-      PickerProvider extends AssetPickerProvider<Asset, Path>,
-      Delegate extends AssetPickerBuilderDelegate<Asset, Path>>(
+    Asset,
+    Path,
+    PickerProvider extends AssetPickerProvider<Asset, Path>,
+    Delegate extends AssetPickerBuilderDelegate<Asset, Path>
+  >(
     BuildContext context, {
     required Delegate delegate,
     PermissionRequestOption permissionRequestOption =
@@ -176,16 +183,14 @@ class AssetPickerDelegate {
       permissionRequestOption: permissionRequestOption,
       builder: delegate,
     );
-    final result = await Navigator.maybeOf(
-      context,
-      rootNavigator: useRootNavigator,
-    )?.push(
-      pageRouteBuilder?.call(picker) ??
-          AssetPickerPageRoute<List<Asset>>(
-            builder: (_) => picker,
-            settings: pageRouteSettings,
-          ),
-    );
+    final result =
+        await Navigator.maybeOf(context, rootNavigator: useRootNavigator)?.push(
+          pageRouteBuilder?.call(picker) ??
+              AssetPickerPageRoute<List<Asset>>(
+                builder: (_) => picker,
+                settings: pageRouteSettings,
+              ),
+        );
     return result;
   }
 

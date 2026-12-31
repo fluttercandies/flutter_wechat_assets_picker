@@ -28,8 +28,11 @@ import '../widget/builder/fade_image_builder.dart';
 import '../widget/builder/image_page_builder.dart';
 import '../widget/builder/video_page_builder.dart';
 
-abstract class AssetPickerViewerBuilderDelegate<Asset, Path,
-    Provider extends AssetPickerViewerProvider<Asset>> {
+abstract class AssetPickerViewerBuilderDelegate<
+  Asset,
+  Path,
+  Provider extends AssetPickerViewerProvider<Asset>
+> {
   AssetPickerViewerBuilderDelegate({
     required this.previewAssets,
     required this.themeData,
@@ -39,9 +42,9 @@ abstract class AssetPickerViewerBuilderDelegate<Asset, Path,
     this.maxAssets,
     this.shouldReversePreview = false,
     this.selectPredicate,
-  })  : assert(previewAssets.isNotEmpty),
-        assert(currentIndex >= 0),
-        assert(maxAssets == null || maxAssets > 0);
+  }) : assert(previewAssets.isNotEmpty),
+       assert(currentIndex >= 0),
+       assert(maxAssets == null || maxAssets > 0);
 
   /// [ChangeNotifier] for photo selector viewer.
   /// 资源预览器的状态保持
@@ -130,10 +133,10 @@ abstract class AssetPickerViewerBuilderDelegate<Asset, Path,
   /// Getter for the current asset.
   /// 当前资源的Getter
   Asset get currentAsset => previewAssets.elementAt(
-        shouldReversePreview
-            ? previewAssets.length - currentIndex - 1
-            : currentIndex,
-      );
+    shouldReversePreview
+        ? previewAssets.length - currentIndex - 1
+        : currentIndex,
+  );
 
   /// Height for bottom preview widget.
   /// 底栏预览部件的高度
@@ -148,9 +151,9 @@ abstract class AssetPickerViewerBuilderDelegate<Asset, Path,
   /// Whether the current platform is Apple OS.
   /// 当前平台是否为苹果系列系统
   bool isAppleOS(BuildContext context) => switch (context.theme.platform) {
-        TargetPlatform.iOS || TargetPlatform.macOS => true,
-        _ => false,
-      };
+    TargetPlatform.iOS || TargetPlatform.macOS => true,
+    _ => false,
+  };
 
   AssetPickerTextDelegate get textDelegate => Singleton.textDelegate;
 
@@ -160,9 +163,7 @@ abstract class AssetPickerViewerBuilderDelegate<Asset, Path,
   /// Call when viewer is calling [State.initState].
   /// 当预览器调用 [State.initState] 时注册 [State]。
   @mustCallSuper
-  void initState(
-    covariant AssetPickerViewerState state,
-  ) {
+  void initState(covariant AssetPickerViewerState state) {
     initAnimations(state);
   }
 
@@ -201,9 +202,7 @@ abstract class AssetPickerViewerBuilderDelegate<Asset, Path,
 
   /// Initialize animations related to the zooming preview.
   /// 为缩放预览初始化动画
-  void initAnimations(
-    covariant AssetPickerViewerState state,
-  ) {
+  void initAnimations(covariant AssetPickerViewerState state) {
     viewerState = state;
     doubleTapAnimationController = AnimationController(
       duration: const Duration(milliseconds: 200),
@@ -240,8 +239,7 @@ abstract class AssetPickerViewerBuilderDelegate<Asset, Path,
     doubleTapAnimation = Tween<double>(
       begin: begin,
       end: end,
-    ).animate(doubleTapCurveAnimation)
-      ..addListener(doubleTapListener);
+    ).animate(doubleTapCurveAnimation)..addListener(doubleTapListener);
     doubleTapAnimationController.forward();
   }
 
@@ -258,8 +256,9 @@ abstract class AssetPickerViewerBuilderDelegate<Asset, Path,
   /// Construct a notifier to notify
   /// whether if a new asset is selected or unselected.
   /// 构造一个通知器，在新资源选中或取消选中时通知。
-  late final ValueNotifier<int> selectedNotifier =
-      ValueNotifier<int>(selectedCount);
+  late final ValueNotifier<int> selectedNotifier = ValueNotifier<int>(
+    selectedCount,
+  );
 
   void unSelectAsset(Asset asset) {
     provider?.unSelectAsset(asset);
@@ -319,9 +318,10 @@ abstract class AssetPickerViewerBuilderDelegate<Asset, Path,
     bool hasLoaded = false,
   }) {
     return switch (state.extendedImageLoadState) {
-      LoadState.completed => hasLoaded
-          ? state.completedWidget
-          : FadeImageBuilder(child: state.completedWidget),
+      LoadState.completed =>
+        hasLoaded
+            ? state.completedWidget
+            : FadeImageBuilder(child: state.completedWidget),
       LoadState.failed => failedItemBuilder(context),
       LoadState.loading => const SizedBox.shrink(),
     };
@@ -362,8 +362,9 @@ abstract class AssetPickerViewerBuilderDelegate<Asset, Path,
 }
 
 class DefaultAssetPickerViewerBuilderDelegate<
-        T extends AssetPickerViewerProvider<AssetEntity>,
-        P extends DefaultAssetPickerProvider>
+  T extends AssetPickerViewerProvider<AssetEntity>,
+  P extends DefaultAssetPickerProvider
+>
     extends AssetPickerViewerBuilderDelegate<AssetEntity, AssetPathEntity, T> {
   DefaultAssetPickerViewerBuilderDelegate({
     required super.currentIndex,
@@ -436,7 +437,7 @@ class DefaultAssetPickerViewerBuilderDelegate<
         builder: (context, T? p, child) {
           final bool isSelected =
               (p?.currentlySelectedAssets ?? selectedAssets)?.contains(asset) ??
-                  false;
+              false;
           final labels = <String>[
             '${semanticsTextDelegate.semanticTypeLabel(asset.type)}'
                 '${index + 1}',
@@ -466,28 +467,28 @@ class DefaultAssetPickerViewerBuilderDelegate<
     );
     return switch (asset.type) {
       AssetType.audio => AudioPageBuilder(
-          asset: asset,
-          shouldAutoplayPreview: shouldAutoplayPreview,
-        ),
+        asset: asset,
+        shouldAutoplayPreview: shouldAutoplayPreview,
+      ),
       AssetType.image => ImagePageBuilder(
-          asset: asset,
-          delegate: this,
-          previewThumbnailSize: previewThumbnailSize,
-          shouldAutoplayPreview: shouldAutoplayPreview,
-          enableLivePhoto: enableLivePhoto,
-        ),
+        asset: asset,
+        delegate: this,
+        previewThumbnailSize: previewThumbnailSize,
+        shouldAutoplayPreview: shouldAutoplayPreview,
+        enableLivePhoto: enableLivePhoto,
+      ),
       AssetType.video => VideoPageBuilder(
-          asset: asset,
-          delegate: this,
-          hasOnlyOneVideoAndMoment: isWeChatMoment && hasVideo,
-          shouldAutoplayPreview: shouldAutoplayPreview,
-        ),
+        asset: asset,
+        delegate: this,
+        hasOnlyOneVideoAndMoment: isWeChatMoment && hasVideo,
+        shouldAutoplayPreview: shouldAutoplayPreview,
+      ),
       AssetType.other => Center(
-          child: ScaleText(
-            textDelegate.unSupportedAssetType,
-            semanticsLabel: semanticsTextDelegate.unSupportedAssetType,
-          ),
+        child: ScaleText(
+          textDelegate.unSupportedAssetType,
+          semanticsLabel: semanticsTextDelegate.unSupportedAssetType,
         ),
+      ),
     };
   }
 
@@ -603,8 +604,9 @@ class DefaultAssetPickerViewerBuilderDelegate<
             ),
           Container(
             height: bottomBarHeight + context.bottomPadding,
-            padding: const EdgeInsets.symmetric(horizontal: 20.0)
-                .copyWith(bottom: context.bottomPadding),
+            padding: const EdgeInsets.symmetric(
+              horizontal: 20.0,
+            ).copyWith(bottom: context.bottomPadding),
             decoration: BoxDecoration(
               border: Border(top: BorderSide(color: themeData.canvasColor)),
               color: backgroundColor,
@@ -641,7 +643,7 @@ class DefaultAssetPickerViewerBuilderDelegate<
       pageController.jumpToPage(page);
       final double offset =
           (index - 0.5) * (bottomPreviewHeight - padding * 3) -
-              MediaQuery.sizeOf(context).width / 4;
+          MediaQuery.sizeOf(context).width / 4;
       previewingListController.animateTo(
         math.max(0, offset),
         curve: Curves.ease,
@@ -672,7 +674,8 @@ class DefaultAssetPickerViewerBuilderDelegate<
               AssetType.other => const SizedBox.shrink(),
             };
             return Semantics(
-              label: '${semanticsTextDelegate.semanticTypeLabel(asset.type)}'
+              label:
+                  '${semanticsTextDelegate.semanticTypeLabel(asset.type)}'
                   '${index + 1}',
               selected: isViewing,
               onTap: () {
@@ -687,35 +690,37 @@ class DefaultAssetPickerViewerBuilderDelegate<
                 child: Selector<T?, List<AssetEntity>?>(
                   selector: (_, T? p) => p?.currentlySelectedAssets,
                   child: item,
-                  builder: (
-                    _,
-                    List<AssetEntity>? currentlySelectedAssets,
-                    Widget? w,
-                  ) {
-                    final bool isSelected =
-                        currentlySelectedAssets?.contains(asset) ?? false;
-                    return Stack(
-                      children: <Widget>[
-                        w!,
-                        AnimatedContainer(
-                          duration: kThemeAnimationDuration,
-                          curve: Curves.easeInOut,
-                          decoration: BoxDecoration(
-                            border: isViewing
-                                ? Border.all(
-                                    color: themeData.colorScheme.secondary,
-                                    width: 3,
-                                  )
-                                : null,
-                            color: isSelected
-                                ? null
-                                : themeData.colorScheme.surface
-                                    .withOpacity(0.54),
-                          ),
-                        ),
-                      ],
-                    );
-                  },
+                  builder:
+                      (
+                        _,
+                        List<AssetEntity>? currentlySelectedAssets,
+                        Widget? w,
+                      ) {
+                        final bool isSelected =
+                            currentlySelectedAssets?.contains(asset) ?? false;
+                        return Stack(
+                          children: <Widget>[
+                            w!,
+                            AnimatedContainer(
+                              duration: kThemeAnimationDuration,
+                              curve: Curves.easeInOut,
+                              decoration: BoxDecoration(
+                                border: isViewing
+                                    ? Border.all(
+                                        color: themeData.colorScheme.secondary,
+                                        width: 3,
+                                      )
+                                    : null,
+                                color: isSelected
+                                    ? null
+                                    : themeData.colorScheme.surface.withOpacity(
+                                        0.54,
+                                      ),
+                              ),
+                            ),
+                          ],
+                        );
+                      },
                 ),
               ),
             );
@@ -758,10 +763,7 @@ class DefaultAssetPickerViewerBuilderDelegate<
           : null,
       actions: [
         if (provider != null)
-          Semantics(
-            sortKey: ordinalSortKey(0.2),
-            child: selectButton(context),
-          ),
+          Semantics(sortKey: ordinalSortKey(0.2), child: selectButton(context)),
         const SizedBox(width: 14),
       ],
     );
@@ -806,9 +808,9 @@ class DefaultAssetPickerViewerBuilderDelegate<
           }
 
           if (await onChangingSelected(context, currentAsset, false)) {
-            Navigator.maybeOf(context)?.pop(
-              selectedAssets ?? <AssetEntity>[currentAsset],
-            );
+            Navigator.maybeOf(
+              context,
+            )?.pop(selectedAssets ?? <AssetEntity>[currentAsset]);
             return;
           }
         }
@@ -826,7 +828,8 @@ class DefaultAssetPickerViewerBuilderDelegate<
           return textDelegate.confirm;
         }
 
-        final isButtonEnabled = provider == null ||
+        final isButtonEnabled =
+            provider == null ||
             previewAssets.isEmpty ||
             (selectedAssets?.isNotEmpty ?? false);
         return MaterialButton(
@@ -837,9 +840,7 @@ class DefaultAssetPickerViewerBuilderDelegate<
           padding: const EdgeInsets.symmetric(horizontal: 12),
           color: themeData.colorScheme.secondary,
           disabledColor: themeData.splashColor,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(3),
-          ),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(3)),
           onPressed: isButtonEnabled ? onPressed : null,
           materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
           child: ScaleText(
@@ -927,15 +928,17 @@ class DefaultAssetPickerViewerBuilderDelegate<
       stream: pageStreamController.stream,
       builder: (_, s) {
         final index = s.data!;
-        final assetIndex =
-            shouldReversePreview ? previewAssets.length - index - 1 : index;
+        final assetIndex = shouldReversePreview
+            ? previewAssets.length - index - 1
+            : index;
         if (assetIndex < 0) {
           throw IndexError.withLength(
             assetIndex,
             previewAssets.length,
             indexable: previewAssets,
             name: 'selectButton.assetIndex',
-            message: 'previewReversed: $shouldReversePreview\n'
+            message:
+                'previewReversed: $shouldReversePreview\n'
                 'stream.index: $index\n'
                 'selectedAssets.length: ${selectedAssets?.length}\n'
                 'previewAssets.length: ${previewAssets.length}\n'
@@ -1008,7 +1011,8 @@ class DefaultAssetPickerViewerBuilderDelegate<
         builder: (context, _) => Theme(
           data: themeData,
           child: AnnotatedRegion<SystemUiOverlayStyle>(
-            value: themeData.appBarTheme.systemOverlayStyle ??
+            value:
+                themeData.appBarTheme.systemOverlayStyle ??
                 (themeData.effectiveBrightness.isDark
                     ? SystemUiOverlayStyle.light
                     : SystemUiOverlayStyle.dark),

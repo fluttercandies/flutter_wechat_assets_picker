@@ -72,10 +72,10 @@ class AssetPickerTextDelegate {
 
   @nonVirtual
   Locale get locale => Locale.fromSubtags(
-        languageCode: languageCode,
-        scriptCode: scriptCode,
-        countryCode: countryCode,
-      );
+    languageCode: languageCode,
+    scriptCode: scriptCode,
+    countryCode: countryCode,
+  );
 
   /// Confirm string for the confirm button.
   /// 确认按钮的字段
@@ -129,7 +129,8 @@ class AssetPickerTextDelegate {
 
   String get changeAccessibleLimitedAssets => '点击设置可访问的资源';
 
-  String get accessAllTip => '你已设置应用只能访问设备部分资源，'
+  String get accessAllTip =>
+      '你已设置应用只能访问设备部分资源，'
       '建议允许访问「所有资源」';
 
   String get goToSystemSettings => '前往系统设置';
@@ -252,7 +253,8 @@ class EnglishAssetPickerTextDelegate extends AssetPickerTextDelegate {
       'Click to update accessible assets';
 
   @override
-  String get accessAllTip => 'App can only access some assets on the device. '
+  String get accessAllTip =>
+      'App can only access some assets on the device. '
       'Go to system settings and allow app to access all assets on the device.';
 
   @override
@@ -347,7 +349,8 @@ class HebrewAssetPickerTextDelegate extends AssetPickerTextDelegate {
   String get changeAccessibleLimitedAssets => 'אפשר גישה לקבצים נוספים';
 
   @override
-  String get accessAllTip => 'האפליקציה יכולה לגשת רק לחלק מהקבצים במכשיר. '
+  String get accessAllTip =>
+      'האפליקציה יכולה לגשת רק לחלק מהקבצים במכשיר. '
       'פתח הגדרות מערכת ואפשר לאפליקציה גישה לכל הקבצים במכשיר.';
 
   @override
@@ -634,14 +637,16 @@ class JapaneseAssetPickerTextDelegate extends AssetPickerTextDelegate {
   String get unableToAccessAll => 'すべてのリソースへのアクセスができない';
 
   @override
-  String get viewingLimitedAssetsTip => 'アプリは一部のリソースと'
+  String get viewingLimitedAssetsTip =>
+      'アプリは一部のリソースと'
       '写真にしかアクセスできない';
 
   @override
   String get changeAccessibleLimitedAssets => 'アクセスできるリソースを設定する';
 
   @override
-  String get accessAllTip => 'アプリがデバイスのリソースの一部にのみ'
+  String get accessAllTip =>
+      'アプリがデバイスのリソースの一部にのみ'
       'アクセスするように設定されています。'
       '「すべてのリソース」へのアクセスを許可することを推奨します';
 
@@ -934,7 +939,8 @@ class VietnameseAssetPickerTextDelegate extends AssetPickerTextDelegate {
       'Thay đổi quyền truy cập tệp hạn chế';
 
   @override
-  String get accessAllTip => 'Ứng dụng chỉ có thể truy cập một số tệp. '
+  String get accessAllTip =>
+      'Ứng dụng chỉ có thể truy cập một số tệp. '
       'Hãy vào cài đặt hệ thống và cho phép ứng dụng truy cập tất cả các tệp trên thiết bị';
 
   @override
@@ -1122,7 +1128,8 @@ class KoreanAssetPickerTextDelegate extends AssetPickerTextDelegate {
   String get changeAccessibleLimitedAssets => '접근 가능한 미디어을 업데이트하려면 클릭하세요.';
 
   @override
-  String get accessAllTip => '앱이 기기의 일부 미디어에만 접근할 수 있습니다. '
+  String get accessAllTip =>
+      '앱이 기기의 일부 미디어에만 접근할 수 있습니다. '
       '시스템 설정으로 이동하여 앱이 기기의 모든 미디어에 접근하도록 허용해 주세요.';
 
   @override

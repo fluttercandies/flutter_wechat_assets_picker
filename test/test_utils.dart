@@ -107,14 +107,14 @@ class TestAssetPickerDelegate extends AssetPickerDelegate {
     );
     final DefaultAssetPickerProvider provider =
         DefaultAssetPickerProvider.forTest(
-      maxAssets: pickerConfig.maxAssets,
-      pageSize: pickerConfig.pageSize,
-      pathThumbnailSize: pickerConfig.pathThumbnailSize,
-      selectedAssets: pickerConfig.selectedAssets,
-      requestType: pickerConfig.requestType,
-      sortPathDelegate: pickerConfig.sortPathDelegate,
-      filterOptions: pickerConfig.filterOptions,
-    );
+          maxAssets: pickerConfig.maxAssets,
+          pageSize: pickerConfig.pageSize,
+          pathThumbnailSize: pickerConfig.pathThumbnailSize,
+          selectedAssets: pickerConfig.selectedAssets,
+          requestType: pickerConfig.requestType,
+          sortPathDelegate: pickerConfig.sortPathDelegate,
+          filterOptions: pickerConfig.filterOptions,
+        );
     provider
       ..currentAssets = <AssetEntity>[testAssetEntity]
       ..currentPath = PathWrapper<AssetPathEntity>(
@@ -123,41 +123,46 @@ class TestAssetPickerDelegate extends AssetPickerDelegate {
       )
       ..hasAssetsToDisplay = true
       ..totalAssetsCount = 1;
-    final picker = AssetPicker<AssetEntity, AssetPathEntity,
-        DefaultAssetPickerBuilderDelegate>(
-      key: key,
-      permissionRequestOption: permissionRequestOption,
-      builder: DefaultAssetPickerBuilderDelegate(
-        provider: provider,
-        initialPermission: ps,
-        gridCount: pickerConfig.gridCount,
-        pickerTheme: pickerConfig.pickerTheme,
-        gridThumbnailSize: pickerConfig.gridThumbnailSize,
-        previewThumbnailSize: pickerConfig.previewThumbnailSize,
-        specialPickerType: pickerConfig.specialPickerType,
-        specialItems: pickerConfig.specialItems,
-        loadingIndicatorBuilder: pickerConfig.loadingIndicatorBuilder,
-        selectPredicate: pickerConfig.selectPredicate,
-        shouldRevertGrid: pickerConfig.shouldRevertGrid,
-        limitedPermissionOverlayPredicate:
-            pickerConfig.limitedPermissionOverlayPredicate,
-        pathNameBuilder: pickerConfig.pathNameBuilder,
-        textDelegate: pickerConfig.textDelegate,
-        themeColor: pickerConfig.themeColor,
-        locale: Localizations.maybeLocaleOf(context),
-        shouldAutoplayPreview: pickerConfig.shouldAutoplayPreview,
-      ),
-    );
-    final List<AssetEntity>? result = await Navigator.of(
-      context,
-      rootNavigator: useRootNavigator,
-    ).push<List<AssetEntity>>(
-      pageRouteBuilder?.call(picker) ??
-          AssetPickerPageRoute<List<AssetEntity>>(
-            builder: (_) => picker,
-            settings: pageRouteSettings,
+    final picker =
+        AssetPicker<
+          AssetEntity,
+          AssetPathEntity,
+          DefaultAssetPickerBuilderDelegate
+        >(
+          key: key,
+          permissionRequestOption: permissionRequestOption,
+          builder: DefaultAssetPickerBuilderDelegate(
+            provider: provider,
+            initialPermission: ps,
+            gridCount: pickerConfig.gridCount,
+            pickerTheme: pickerConfig.pickerTheme,
+            gridThumbnailSize: pickerConfig.gridThumbnailSize,
+            previewThumbnailSize: pickerConfig.previewThumbnailSize,
+            specialPickerType: pickerConfig.specialPickerType,
+            specialItems: pickerConfig.specialItems,
+            loadingIndicatorBuilder: pickerConfig.loadingIndicatorBuilder,
+            selectPredicate: pickerConfig.selectPredicate,
+            shouldRevertGrid: pickerConfig.shouldRevertGrid,
+            limitedPermissionOverlayPredicate:
+                pickerConfig.limitedPermissionOverlayPredicate,
+            pathNameBuilder: pickerConfig.pathNameBuilder,
+            textDelegate: pickerConfig.textDelegate,
+            themeColor: pickerConfig.themeColor,
+            locale: Localizations.maybeLocaleOf(context),
+            shouldAutoplayPreview: pickerConfig.shouldAutoplayPreview,
           ),
-    );
+        );
+    final List<AssetEntity>? result =
+        await Navigator.of(
+          context,
+          rootNavigator: useRootNavigator,
+        ).push<List<AssetEntity>>(
+          pageRouteBuilder?.call(picker) ??
+              AssetPickerPageRoute<List<AssetEntity>>(
+                builder: (_) => picker,
+                settings: pageRouteSettings,
+              ),
+        );
     return result;
   }
 }

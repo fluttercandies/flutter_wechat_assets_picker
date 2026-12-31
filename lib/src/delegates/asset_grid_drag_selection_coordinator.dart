@@ -14,9 +14,7 @@ import 'asset_picker_builder_delegate.dart';
 /// based on gesture details. This will only works with
 /// [DefaultAssetPickerBuilderDelegate] and [DefaultAssetPickerProvider].
 class AssetGridDragSelectionCoordinator {
-  AssetGridDragSelectionCoordinator({
-    required this.delegate,
-  });
+  AssetGridDragSelectionCoordinator({required this.delegate});
 
   /// Access the delegate to calculate layout details.
   final DefaultAssetPickerBuilderDelegate delegate;
@@ -136,15 +134,9 @@ class AssetGridDragSelectionCoordinator {
     final columnIndex = getDragAxisIndex(globalPosition.dx, itemSize);
 
     // Check the selecting index in order to diff unselecting assets.
-    smallestSelectingIndex = math.min(
-      currentDragIndex,
-      smallestSelectingIndex,
-    );
+    smallestSelectingIndex = math.min(currentDragIndex, smallestSelectingIndex);
     smallestSelectingIndex = math.max(0, smallestSelectingIndex);
-    largestSelectingIndex = math.max(
-      currentDragIndex,
-      largestSelectingIndex,
-    );
+    largestSelectingIndex = math.max(currentDragIndex, largestSelectingIndex);
 
     // Avoid index overflow.
     largestSelectingIndex = math.min(
@@ -250,7 +242,8 @@ class AssetGridDragSelectionCoordinator {
     );
     final scrolledOffset = delegate.gridScrollController.offset.abs();
 
-    final correctedY = switch (reverted) {
+    final correctedY =
+        switch (reverted) {
           true =>
             dimensionSize.height - bottomSectionHeight - globalPosition.dy,
           false => globalPosition.dy - topSectionHeight,

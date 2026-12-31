@@ -182,11 +182,9 @@ class _AudioPageBuilderState extends State<AudioPageBuilder> {
       builder: (BuildContext _, AsyncSnapshot<Duration> data) {
         return ScaleText(
           '${durationBuilder(data.data!)} / ${durationBuilder(assetDuration)}',
-          style: const TextStyle(
-            fontSize: 20,
-            fontWeight: FontWeight.normal,
-          ),
-          semanticsLabel: '${semanticsDurationBuilder(data.data!)}'
+          style: const TextStyle(fontSize: 20, fontWeight: FontWeight.normal),
+          semanticsLabel:
+              '${semanticsDurationBuilder(data.data!)}'
               ' / '
               '${semanticsDurationBuilder(assetDuration)}',
         );

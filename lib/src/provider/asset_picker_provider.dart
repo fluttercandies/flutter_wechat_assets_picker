@@ -27,12 +27,12 @@ abstract class AssetPickerProvider<Asset, Path> extends ChangeNotifier {
     this.pageSize = defaultAssetsPerPage,
     this.pathThumbnailSize = defaultPathThumbnailSize,
     List<Asset>? selectedAssets,
-  })  : assert(maxAssets > 0, 'maxAssets must be greater than 0.'),
-        assert(pageSize > 0, 'pageSize must be greater than 0.'),
-        previousSelectedAssets =
-            selectedAssets?.toList(growable: false) ?? List<Asset>.empty(),
-        _selectedAssets =
-            selectedAssets?.toList() ?? List<Asset>.empty(growable: true);
+  }) : assert(maxAssets > 0, 'maxAssets must be greater than 0.'),
+       assert(pageSize > 0, 'pageSize must be greater than 0.'),
+       previousSelectedAssets =
+           selectedAssets?.toList(growable: false) ?? List<Asset>.empty(),
+       _selectedAssets =
+           selectedAssets?.toList() ?? List<Asset>.empty(growable: true);
 
   /// Maximum count for asset selection.
   /// 资源选择的最大数量
@@ -225,10 +225,9 @@ abstract class AssetPickerProvider<Asset, Path> extends ChangeNotifier {
   /// This getter provides a "Should Rebuild" condition judgement to [Selector]
   /// with the preview widget's selective part.
   /// 它为预览部件的选中部分的 [Selector] 提供了是否重建的条件。
-  String get selectedDescriptions => _selectedAssets.fold(
-        <String>[],
-        (List<String> list, Asset a) => list..add(a.toString()),
-      ).join();
+  String get selectedDescriptions => _selectedAssets
+      .fold(<String>[], (List<String> list, Asset a) => list..add(a.toString()))
+      .join();
 
   /// 选中资源是否为空
   bool get isSelectedNotEmpty => selectedAssets.isNotEmpty;
@@ -391,8 +390,10 @@ class DefaultAssetPickerProvider
     _paths = list.map((p) {
       final int? assetCount;
       if (keepPreviousCount) {
-        assetCount =
-            _paths.where((e) => e.path.id == p.id).firstOrNull?.assetCount;
+        assetCount = _paths
+            .where((e) => e.path.id == p.id)
+            .firstOrNull
+            ?.assetCount;
       } else {
         assetCount = null;
       }
@@ -444,13 +445,16 @@ class DefaultAssetPickerProvider
     if (_getAssetsFromPathCompleter == null) {
       final completer = Completer<void>();
       _getAssetsFromPathCompleter = completer;
-      run().then((r) {
-        completer.complete();
-      }).catchError((Object e, StackTrace s) {
-        completer.completeError(e, s);
-      }).whenComplete(() {
-        _getAssetsFromPathCompleter = null;
-      });
+      run()
+          .then((r) {
+            completer.complete();
+          })
+          .catchError((Object e, StackTrace s) {
+            completer.completeError(e, s);
+          })
+          .whenComplete(() {
+            _getAssetsFromPathCompleter = null;
+          });
     }
     return _getAssetsFromPathCompleter!.future;
   }
@@ -460,24 +464,22 @@ class DefaultAssetPickerProvider
 
   @override
   Future<void> switchPath([PathWrapper<AssetPathEntity>? path]) async {
-    assert(
-      () {
-        if (path == null && _currentPath == null) {
-          throw FlutterError.fromParts(<DiagnosticsNode>[
-            ErrorSummary('Switching empty path.'),
-            ErrorDescription(
-              'Neither "path" nor "currentPathEntity" is non-null, '
-              'which makes this method useless.',
-            ),
-            ErrorHint(
-              'You need to pass a non-null path or call this method '
-              'when the "currentPath" is not null.',
-            ),
-          ]);
-        }
-        return true;
-      }(),
-    );
+    assert(() {
+      if (path == null && _currentPath == null) {
+        throw FlutterError.fromParts(<DiagnosticsNode>[
+          ErrorSummary('Switching empty path.'),
+          ErrorDescription(
+            'Neither "path" nor "currentPathEntity" is non-null, '
+            'which makes this method useless.',
+          ),
+          ErrorHint(
+            'You need to pass a non-null path or call this method '
+            'when the "currentPath" is not null.',
+          ),
+        ]);
+      }
+      return true;
+    }());
     if (path == null && _currentPath == null) {
       return;
     }

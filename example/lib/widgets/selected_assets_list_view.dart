@@ -33,21 +33,18 @@ class SelectedAssetsListView extends StatelessWidget {
           if (value) {
             final List<AssetEntity>? result =
                 await AssetPickerViewer.pushToViewer(
-              context,
-              currentIndex: index,
-              previewAssets: assets,
-              themeData: AssetPicker.themeData(themeColor),
-            );
+                  context,
+                  currentIndex: index,
+                  previewAssets: assets,
+                  themeData: AssetPicker.themeData(themeColor),
+                );
             onResult(result);
           }
         },
         child: RepaintBoundary(
           child: ClipRRect(
             borderRadius: BorderRadius.circular(8.0),
-            child: AssetWidgetBuilder(
-              entity: asset,
-              isDisplayingDetail: value,
-            ),
+            child: AssetWidgetBuilder(entity: asset, isDisplayingDetail: value),
           ),
         ),
       ),
@@ -113,8 +110,8 @@ class SelectedAssetsListView extends StatelessWidget {
         curve: Curves.easeInOut,
         height: assets.isNotEmpty
             ? value
-                ? 120.0
-                : 80.0
+                  ? 120.0
+                  : 80.0
             : 40.0,
         child: Column(
           children: <Widget>[

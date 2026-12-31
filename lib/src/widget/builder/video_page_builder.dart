@@ -27,8 +27,12 @@ class VideoPageBuilder extends StatefulWidget {
   /// 展示的资源
   final AssetEntity asset;
 
-  final AssetPickerViewerBuilderDelegate<AssetEntity, AssetPathEntity,
-      AssetPickerViewerProvider<AssetEntity>> delegate;
+  final AssetPickerViewerBuilderDelegate<
+    AssetEntity,
+    AssetPathEntity,
+    AssetPickerViewerProvider<AssetEntity>
+  >
+  delegate;
 
   /// Only previewing one video and with the [SpecialPickerType.wechatMoment].
   /// 是否处于 [SpecialPickerType.wechatMoment] 且只有一个视频

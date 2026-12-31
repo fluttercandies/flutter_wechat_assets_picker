@@ -6,9 +6,8 @@ import 'package:material_ui/material_ui.dart';
 
 /// Build [AssetPickerPageRoute] with the given generic type.
 /// 构建匹配泛型的 [AssetPickerPageRoute]
-typedef AssetPickerPageRouteBuilder<T> = AssetPickerPageRoute<T> Function(
-  Widget picker,
-);
+typedef AssetPickerPageRouteBuilder<T> =
+    AssetPickerPageRoute<T> Function(Widget picker);
 
 /// Built a slide page transition for the picker.
 /// 为选择器构造一个上下进出的页面过渡动画
@@ -74,15 +73,15 @@ class AssetPickerPageRoute<T> extends PageRoute<T> {
     Animation<double> secondaryAnimation,
     Widget child,
   ) {
-    _curvedAnimation ??=
-        CurvedAnimation(curve: transitionCurve, parent: animation);
+    _curvedAnimation ??= CurvedAnimation(
+      curve: transitionCurve,
+      parent: animation,
+    );
     return SlideTransition(
       position: Tween<Offset>(
         begin: const Offset(0, 1),
         end: Offset.zero,
-      ).animate(
-        _curvedAnimation!,
-      ),
+      ).animate(_curvedAnimation!),
       child: ClipRect(child: child), // Clip the overflowed part.
     );
   }
@@ -90,8 +89,8 @@ class AssetPickerPageRoute<T> extends PageRoute<T> {
 
 /// Build [AssetPickerViewerPageRoute] with the given generic type.
 /// 构建匹配泛型的 [AssetPickerViewerPageRoute]
-typedef AssetPickerViewerPageRouteBuilder<T> = AssetPickerViewerPageRoute<T>
-    Function(Widget viewer);
+typedef AssetPickerViewerPageRouteBuilder<T> =
+    AssetPickerViewerPageRoute<T> Function(Widget viewer);
 
 /// Built a fade transition for the viewer.
 /// 为预览器构造一个渐变的页面过渡动画

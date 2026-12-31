@@ -29,10 +29,7 @@ class _MethodListViewState extends State<MethodListView> {
       onTap: () => widget.onSelectMethod(model),
       onLongPress: model.onLongPress,
       child: Container(
-        padding: const EdgeInsets.symmetric(
-          horizontal: 20.0,
-          vertical: 10.0,
-        ),
+        padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 10.0),
         child: Row(
           children: <Widget>[
             Container(

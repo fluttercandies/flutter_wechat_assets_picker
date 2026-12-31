@@ -14,11 +14,7 @@ import 'package:meta/meta.dart' show immutable;
 /// After calls, use [copyWith] to update paths to avoid unnecessary waits.
 @immutable
 class PathWrapper<Path> {
-  const PathWrapper({
-    required this.path,
-    this.assetCount,
-    this.thumbnailData,
-  });
+  const PathWrapper({required this.path, this.assetCount, this.thumbnailData});
 
   /// Typically an [AssetPathEntity].
   final Path path;
@@ -45,10 +41,7 @@ class PathWrapper<Path> {
   ///
   /// Explicitly specified fields get the specified value, all other fields get
   /// the same value of the current object.
-  PathWrapper<Path> copyWith({
-    int? assetCount,
-    Uint8List? thumbnailData,
-  }) {
+  PathWrapper<Path> copyWith({int? assetCount, Uint8List? thumbnailData}) {
     return PathWrapper<Path>(
       path: path,
       assetCount: assetCount ?? this.assetCount,

@@ -14,10 +14,8 @@ class FadeImageBuilder extends StatelessWidget {
     return TweenAnimationBuilder<double>(
       tween: Tween<double>(begin: 0, end: 1),
       duration: const Duration(milliseconds: 150),
-      builder: (_, double value, Widget? w) => Opacity(
-        opacity: value,
-        child: w,
-      ),
+      builder: (_, double value, Widget? w) =>
+          Opacity(opacity: value, child: w),
       child: child,
     );
   }

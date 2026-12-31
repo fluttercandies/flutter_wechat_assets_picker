@@ -33,10 +33,12 @@ class AssetEntityGridItemWidgetState extends State<AssetEntityGridItemBuilder> {
       fit: BoxFit.cover,
       loadStateChanged: (ExtendedImageState state) =>
           switch (state.extendedImageLoadState) {
-        LoadState.loading => const ColoredBox(color: Color(0x10ffffff)),
-        LoadState.completed => RepaintBoundary(child: state.completedWidget),
-        LoadState.failed => widget.failedItemBuilder(context),
-      },
+            LoadState.loading => const ColoredBox(color: Color(0x10ffffff)),
+            LoadState.completed => RepaintBoundary(
+              child: state.completedWidget,
+            ),
+            LoadState.failed => widget.failedItemBuilder(context),
+          },
     );
   }
 

@@ -17,15 +17,13 @@ import 'asset_picker.dart';
 import 'asset_picker_page_route.dart';
 
 class AssetPickerViewer<
-    Asset,
-    Path,
-    Provider extends AssetPickerViewerProvider<Asset>,
-    Delegate extends AssetPickerViewerBuilderDelegate<Asset, Path,
-        Provider>> extends StatefulWidget {
-  const AssetPickerViewer({
-    super.key,
-    required this.builder,
-  });
+  Asset,
+  Path,
+  Provider extends AssetPickerViewerProvider<Asset>,
+  Delegate extends AssetPickerViewerBuilderDelegate<Asset, Path, Provider>
+>
+    extends StatefulWidget {
+  const AssetPickerViewer({super.key, required this.builder});
 
   final Delegate builder;
 
@@ -36,7 +34,7 @@ class AssetPickerViewer<
   /// Static method to push with the navigator.
   /// 跳转至选择预览的静态方法
   static Future<List<AssetEntity>?>
-      pushToViewer<P extends DefaultAssetPickerProvider>(
+  pushToViewer<P extends DefaultAssetPickerProvider>(
     BuildContext context, {
     int currentIndex = 0,
     required List<AssetEntity> previewAssets,
@@ -57,52 +55,60 @@ class AssetPickerViewer<
     if (previewAssets.isEmpty) {
       throw StateError('Previewing empty assets is not allowed.');
     }
-    final viewer = AssetPickerViewer<
-        AssetEntity,
-        AssetPathEntity,
-        AssetPickerViewerProvider<AssetEntity>,
-        DefaultAssetPickerViewerBuilderDelegate>(
-      builder: DefaultAssetPickerViewerBuilderDelegate<
-          AssetPickerViewerProvider<AssetEntity>, P>(
-        currentIndex: currentIndex,
-        previewAssets: previewAssets,
-        provider: selectedAssets != null
-            ? AssetPickerViewerProvider<AssetEntity>(
-                selectedAssets,
-                maxAssets: maxAssets ??
-                    selectorProvider?.maxAssets ??
-                    defaultMaxAssetsCount,
-              )
-            : null,
-        themeData: themeData,
-        previewThumbnailSize: previewThumbnailSize,
-        specialPickerType: specialPickerType,
-        selectedAssets: selectedAssets,
-        selectorProvider: selectorProvider,
-        maxAssets: maxAssets,
-        shouldReversePreview: shouldReversePreview,
-        selectPredicate: selectPredicate,
-        shouldAutoplayPreview: shouldAutoplayPreview,
-        enableLivePhoto: enableLivePhoto,
-      ),
-    );
-    final result = await Navigator.maybeOf(
-      context,
-      rootNavigator: useRootNavigator,
-    )?.push<List<AssetEntity>>(
-      pageRouteBuilder?.call(viewer) ??
-          AssetPickerViewerPageRoute(builder: (context) => viewer),
-    );
+    final viewer =
+        AssetPickerViewer<
+          AssetEntity,
+          AssetPathEntity,
+          AssetPickerViewerProvider<AssetEntity>,
+          DefaultAssetPickerViewerBuilderDelegate
+        >(
+          builder:
+              DefaultAssetPickerViewerBuilderDelegate<
+                AssetPickerViewerProvider<AssetEntity>,
+                P
+              >(
+                currentIndex: currentIndex,
+                previewAssets: previewAssets,
+                provider: selectedAssets != null
+                    ? AssetPickerViewerProvider<AssetEntity>(
+                        selectedAssets,
+                        maxAssets:
+                            maxAssets ??
+                            selectorProvider?.maxAssets ??
+                            defaultMaxAssetsCount,
+                      )
+                    : null,
+                themeData: themeData,
+                previewThumbnailSize: previewThumbnailSize,
+                specialPickerType: specialPickerType,
+                selectedAssets: selectedAssets,
+                selectorProvider: selectorProvider,
+                maxAssets: maxAssets,
+                shouldReversePreview: shouldReversePreview,
+                selectPredicate: selectPredicate,
+                shouldAutoplayPreview: shouldAutoplayPreview,
+                enableLivePhoto: enableLivePhoto,
+              ),
+        );
+    final result =
+        await Navigator.maybeOf(
+          context,
+          rootNavigator: useRootNavigator,
+        )?.push<List<AssetEntity>>(
+          pageRouteBuilder?.call(viewer) ??
+              AssetPickerViewerPageRoute(builder: (context) => viewer),
+        );
     return result;
   }
 
   /// Call the viewer with provided delegate and provider.
   /// 通过指定的 [delegate] 调用查看器
   static Future<List<Asset>?> pushToViewerWithDelegate<
-      Asset,
-      Path,
-      Provider extends AssetPickerViewerProvider<Asset>,
-      Delegate extends AssetPickerViewerBuilderDelegate<Asset, Path, Provider>>(
+    Asset,
+    Path,
+    Provider extends AssetPickerViewerProvider<Asset>,
+    Delegate extends AssetPickerViewerBuilderDelegate<Asset, Path, Provider>
+  >(
     BuildContext context, {
     required Delegate delegate,
     PermissionRequestOption permissionRequestOption =
@@ -115,20 +121,22 @@ class AssetPickerViewer<
     final viewer = AssetPickerViewer<Asset, Path, Provider, Delegate>(
       builder: delegate,
     );
-    final pageRoute = pageRouteBuilder?.call(viewer) ??
+    final pageRoute =
+        pageRouteBuilder?.call(viewer) ??
         AssetPickerViewerPageRoute(builder: (context) => viewer);
-    final result =
-        await Navigator.maybeOf(context)?.push<List<Asset>>(pageRoute);
+    final result = await Navigator.maybeOf(
+      context,
+    )?.push<List<Asset>>(pageRoute);
     return result;
   }
 }
 
 class AssetPickerViewerState<
-        Asset,
-        Path,
-        Provider extends AssetPickerViewerProvider<Asset>,
-        Delegate extends AssetPickerViewerBuilderDelegate<Asset, Path,
-            Provider>>
+  Asset,
+  Path,
+  Provider extends AssetPickerViewerProvider<Asset>,
+  Delegate extends AssetPickerViewerBuilderDelegate<Asset, Path, Provider>
+>
     extends State<AssetPickerViewer<Asset, Path, Provider, Delegate>>
     with TickerProviderStateMixin {
   Delegate get builder => widget.builder;

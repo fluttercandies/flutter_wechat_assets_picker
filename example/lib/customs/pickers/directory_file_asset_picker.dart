@@ -71,8 +71,8 @@ class _DirectoryFileAssetPickerState extends State<DirectoryFileAssetPicker> {
       curve: Curves.easeInOut,
       height: fileList.isNotEmpty
           ? isDisplayingDetail
-              ? 120.0
-              : 80.0
+                ? 120.0
+                : 80.0
           : 40.0,
       child: Column(
         children: <Widget>[
@@ -91,9 +91,7 @@ class _DirectoryFileAssetPickerState extends State<DirectoryFileAssetPicker> {
                 children: <Widget>[
                   Text(context.l10n.selectedAssetsText),
                   Container(
-                    margin: const EdgeInsets.symmetric(
-                      horizontal: 10.0,
-                    ),
+                    margin: const EdgeInsets.symmetric(horizontal: 10.0),
                     padding: const EdgeInsets.all(4.0),
                     decoration: const BoxDecoration(
                       shape: BoxShape.circle,
@@ -101,10 +99,7 @@ class _DirectoryFileAssetPickerState extends State<DirectoryFileAssetPicker> {
                     ),
                     child: Text(
                       '${fileList.length}',
-                      style: const TextStyle(
-                        color: Colors.white,
-                        height: 1.0,
-                      ),
+                      style: const TextStyle(color: Colors.white, height: 1.0),
                     ),
                   ),
                   if (fileList.isNotEmpty)
@@ -163,19 +158,21 @@ class _DirectoryFileAssetPickerState extends State<DirectoryFileAssetPicker> {
     return GestureDetector(
       onTap: isDisplayingDetail
           ? () async {
-              final result = await AssetPickerViewer.pushToViewerWithDelegate<
-                  File,
-                  Directory,
-                  FileAssetPickerViewerProvider,
-                  FileAssetPickerViewerBuilderDelegate>(
-                context,
-                delegate: FileAssetPickerViewerBuilderDelegate(
-                  currentIndex: index,
-                  previewAssets: fileList,
-                  provider: FileAssetPickerViewerProvider(fileList),
-                  themeData: AssetPicker.themeData(themeColor),
-                ),
-              );
+              final result =
+                  await AssetPickerViewer.pushToViewerWithDelegate<
+                    File,
+                    Directory,
+                    FileAssetPickerViewerProvider,
+                    FileAssetPickerViewerBuilderDelegate
+                  >(
+                    context,
+                    delegate: FileAssetPickerViewerBuilderDelegate(
+                      currentIndex: index,
+                      previewAssets: fileList,
+                      provider: FileAssetPickerViewerProvider(fileList),
+                      themeData: AssetPicker.themeData(themeColor),
+                    ),
+                  );
               if (result != null && result != fileList) {
                 fileList
                   ..clear()
@@ -264,9 +261,8 @@ class _DirectoryFileAssetPickerState extends State<DirectoryFileAssetPicker> {
 
 final class FileAssetPickerProvider
     extends AssetPickerProvider<File, Directory> {
-  FileAssetPickerProvider({
-    required List<File> selectedAssets,
-  }) : super(selectedAssets: selectedAssets) {
+  FileAssetPickerProvider({required List<File> selectedAssets})
+    : super(selectedAssets: selectedAssets) {
     Future<void>.delayed(const Duration(milliseconds: 300), () async {
       await getPaths();
       getAssetsFromPath(0, paths.first.path);
@@ -289,8 +285,10 @@ final class FileAssetPickerProvider
 
   @override
   Future<void> getAssetsFromPath(int page, Directory path) async {
-    final List<FileSystemEntity> entities =
-        path.listSync().whereType<File>().toList();
+    final List<FileSystemEntity> entities = path
+        .listSync()
+        .whereType<File>()
+        .toList();
     currentAssets.clear();
     for (final FileSystemEntity entity in entities) {
       final String extension = basename(entity.path).split('.').last;
@@ -311,8 +309,10 @@ final class FileAssetPickerProvider
   Future<typed_data.Uint8List?> getThumbnailFromPath(
     PathWrapper<Directory> path,
   ) async {
-    final List<FileSystemEntity> entities =
-        path.path.listSync().whereType<File>().toList();
+    final List<FileSystemEntity> entities = path.path
+        .listSync()
+        .whereType<File>()
+        .toList();
     currentAssets.clear();
     for (final FileSystemEntity entity in entities) {
       final String extension = basename(entity.path).split('.').last;
@@ -350,10 +350,8 @@ final class FileAssetPickerProvider
 
 final class FileAssetPickerBuilder
     extends AssetPickerBuilderDelegate<File, Directory> {
-  FileAssetPickerBuilder({
-    required this.provider,
-    super.locale,
-  }) : super(initialPermission: PermissionState.authorized);
+  FileAssetPickerBuilder({required this.provider, super.locale})
+    : super(initialPermission: PermissionState.authorized);
 
   final FileAssetPickerProvider provider;
 
@@ -370,21 +368,24 @@ final class FileAssetPickerBuilder
     int? index,
     File currentAsset,
   ) async {
-    final result = await AssetPickerViewer.pushToViewerWithDelegate<
-        File,
-        Directory,
-        FileAssetPickerViewerProvider,
-        FileAssetPickerViewerBuilderDelegate>(
-      context,
-      delegate: FileAssetPickerViewerBuilderDelegate(
-        currentIndex: index ?? provider.selectedAssets.indexOf(currentAsset),
-        previewAssets: provider.selectedAssets,
-        provider: FileAssetPickerViewerProvider(provider.selectedAssets),
-        themeData: AssetPicker.themeData(themeColor),
-        selectedAssets: provider.selectedAssets,
-        selectorProvider: provider,
-      ),
-    );
+    final result =
+        await AssetPickerViewer.pushToViewerWithDelegate<
+          File,
+          Directory,
+          FileAssetPickerViewerProvider,
+          FileAssetPickerViewerBuilderDelegate
+        >(
+          context,
+          delegate: FileAssetPickerViewerBuilderDelegate(
+            currentIndex:
+                index ?? provider.selectedAssets.indexOf(currentAsset),
+            previewAssets: provider.selectedAssets,
+            provider: FileAssetPickerViewerProvider(provider.selectedAssets),
+            themeData: AssetPicker.themeData(themeColor),
+            selectedAssets: provider.selectedAssets,
+            selectorProvider: provider,
+          ),
+        );
     if (result != null) {
       Navigator.maybeOf(context)?.maybePop(result);
     }
@@ -410,10 +411,7 @@ final class FileAssetPickerBuilder
           appBar(context),
           Expanded(
             child: Selector<FileAssetPickerProvider, bool>(
-              selector: (
-                BuildContext _,
-                FileAssetPickerProvider provider,
-              ) =>
+              selector: (BuildContext _, FileAssetPickerProvider provider) =>
                   provider.hasAssetsToDisplay,
               builder: (_, bool hasAssetsToDisplay, _) {
                 return AnimatedSwitcher(
@@ -633,7 +631,8 @@ final class FileAssetPickerBuilder
                   if (isAppleOS(context))
                     SliverToBoxAdapter(
                       child: SizedBox(
-                        height: MediaQuery.paddingOf(context).top +
+                        height:
+                            MediaQuery.paddingOf(context).top +
                             appBarPreferredSize!.height,
                       ),
                     ),
@@ -642,7 +641,8 @@ final class FileAssetPickerBuilder
                   if (isAppleOS(context) && anchor == 1)
                     SliverToBoxAdapter(
                       child: SizedBox(
-                        height: MediaQuery.paddingOf(context).bottom +
+                        height:
+                            MediaQuery.paddingOf(context).bottom +
                             bottomSectionHeight,
                       ),
                     ),
@@ -751,8 +751,9 @@ final class FileAssetPickerBuilder
             minWidth: provider.isSelectedNotEmpty ? 48.0 : 20.0,
             height: appBarItemHeight,
             padding: const EdgeInsets.symmetric(horizontal: 12.0),
-            color:
-                provider.isSelectedNotEmpty ? themeColor : theme.dividerColor,
+            color: provider.isSelectedNotEmpty
+                ? themeColor
+                : theme.dividerColor,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(3.0),
             ),
@@ -765,7 +766,7 @@ final class FileAssetPickerBuilder
             child: Text(
               provider.isSelectedNotEmpty && !isSingleAssetMode
                   ? '${textDelegate.confirm}'
-                      '(${provider.selectedAssets.length}/${provider.maxAssets})'
+                        '(${provider.selectedAssets.length}/${provider.maxAssets})'
                   : textDelegate.confirm,
               style: TextStyle(
                 color: provider.isSelectedNotEmpty
@@ -817,8 +818,8 @@ final class FileAssetPickerBuilder
         curve: switchingPathCurve,
         top: isAppleOS(context)
             ? !isSwitchingPath
-                ? -maxHeight
-                : appBarHeight
+                  ? -maxHeight
+                  : appBarHeight
             : -(!isSwitchingPath ? maxHeight : 1.0),
         child: AnimatedOpacity(
           duration: switchingPathDuration,
@@ -843,11 +844,8 @@ final class FileAssetPickerBuilder
           return ListView.separated(
             padding: const EdgeInsetsDirectional.only(top: 1.0),
             itemCount: paths.length,
-            itemBuilder: (_, int index) => pathEntityWidget(
-              context: context,
-              list: paths,
-              index: index,
-            ),
+            itemBuilder: (_, int index) =>
+                pathEntityWidget(context: context, list: paths, index: index),
             separatorBuilder: (_, _) => Container(
               margin: const EdgeInsetsDirectional.only(start: 60.0),
               height: 1.0,
@@ -941,9 +939,7 @@ final class FileAssetPickerBuilder
       if (data != null) {
         return Image.memory(data, fit: BoxFit.cover);
       } else {
-        return ColoredBox(
-          color: theme.colorScheme.primary.withOpacity(0.12),
-        );
+        return ColoredBox(color: theme.colorScheme.primary.withOpacity(0.12));
       }
     }
 
@@ -1015,7 +1011,7 @@ final class FileAssetPickerBuilder
                 return Text(
                   isSelectedNotEmpty
                       ? '${textDelegate.preview}'
-                          '(${provider.selectedAssets.length})'
+                            '(${provider.selectedAssets.length})'
                       : textDelegate.preview,
                   style: TextStyle(
                     color: isSelectedNotEmpty
@@ -1037,8 +1033,9 @@ final class FileAssetPickerBuilder
     return Selector<FileAssetPickerProvider, List<File>>(
       selector: (_, FileAssetPickerProvider p) => p.selectedAssets,
       builder: (_, List<File> selectedAssets, _) {
-        final bool isSelected =
-            selectedAssets.where((File f) => f.path == asset.path).isNotEmpty;
+        final bool isSelected = selectedAssets
+            .where((File f) => f.path == asset.path)
+            .isNotEmpty;
         final double indicatorSize =
             MediaQuery.sizeOf(context).width / gridCount / 3;
         return Positioned(
@@ -1081,19 +1078,19 @@ final class FileAssetPickerBuilder
                   reverseDuration: switchingPathDuration,
                   child: isSelected
                       ? isSingleAssetMode
-                          ? const Icon(Icons.check, size: 18.0)
-                          : Text(
-                              '${index + 1}',
-                              style: TextStyle(
-                                color: isSelected
-                                    ? theme.textTheme.bodyLarge?.color
-                                    : null,
-                                fontSize: isAppleOS(context) ? 16.0 : 14.0,
-                                fontWeight: isAppleOS(context)
-                                    ? FontWeight.w600
-                                    : FontWeight.bold,
-                              ),
-                            )
+                            ? const Icon(Icons.check, size: 18.0)
+                            : Text(
+                                '${index + 1}',
+                                style: TextStyle(
+                                  color: isSelected
+                                      ? theme.textTheme.bodyLarge?.color
+                                      : null,
+                                  fontSize: isAppleOS(context) ? 16.0 : 14.0,
+                                  fontWeight: isAppleOS(context)
+                                      ? FontWeight.w600
+                                      : FontWeight.bold,
+                                ),
+                              )
                       : const SizedBox.shrink(),
                 ),
               ),
@@ -1109,8 +1106,9 @@ final class FileAssetPickerBuilder
     return Selector<FileAssetPickerProvider, List<File>>(
       selector: (_, FileAssetPickerProvider p) => p.selectedAssets,
       builder: (_, List<File> selectedAssets, _) {
-        final bool isSelected =
-            selectedAssets.where((File f) => f.path == asset.path).isNotEmpty;
+        final bool isSelected = selectedAssets
+            .where((File f) => f.path == asset.path)
+            .isNotEmpty;
         return Positioned.fill(
           child: GestureDetector(
             onTap: () {
@@ -1180,8 +1178,12 @@ final class FileAssetPickerViewerProvider
 }
 
 final class FileAssetPickerViewerBuilderDelegate
-    extends AssetPickerViewerBuilderDelegate<File, Directory,
-        FileAssetPickerViewerProvider> {
+    extends
+        AssetPickerViewerBuilderDelegate<
+          File,
+          Directory,
+          FileAssetPickerViewerProvider
+        > {
   FileAssetPickerViewerBuilderDelegate({
     required super.previewAssets,
     required super.themeData,
@@ -1248,10 +1250,7 @@ final class FileAssetPickerViewerBuilderDelegate
                 ),
               ),
             ),
-            Container(
-              height: 1.0,
-              color: themeData.dividerColor,
-            ),
+            Container(height: 1.0, color: themeData.dividerColor),
             Expanded(
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20.0),
@@ -1261,10 +1260,8 @@ final class FileAssetPickerViewerBuilderDelegate
                     const Spacer(),
                     if (isAppleOS(context) && provider != null)
                       ChangeNotifierProvider<
-                          AssetPickerViewerProvider<File>>.value(
-                        value: provider!,
-                        child: confirmButton(context),
-                      )
+                        AssetPickerViewerProvider<File>
+                      >.value(value: provider!, child: confirmButton(context))
                     else
                       selectButton(context),
                   ],
@@ -1461,8 +1458,9 @@ final class FileAssetPickerViewerBuilderDelegate
             ),
             onPressed: () {
               if (provider.isSelectedNotEmpty) {
-                Navigator.maybeOf(context)
-                    ?.pop(provider.currentlySelectedAssets);
+                Navigator.maybeOf(
+                  context,
+                )?.pop(provider.currentlySelectedAssets);
               }
             },
             materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
@@ -1501,18 +1499,20 @@ final class FileAssetPickerViewerBuilderDelegate
           stream: pageStreamController.stream,
           builder: (BuildContext _, AsyncSnapshot<int> snapshot) {
             return ChangeNotifierProvider<
-                AssetPickerViewerProvider<File>>.value(
+              AssetPickerViewerProvider<File>
+            >.value(
               value: provider!,
               child: Selector<AssetPickerViewerProvider<File>, List<File>>(
-                selector: (
-                  BuildContext _,
-                  AssetPickerViewerProvider<File> provider,
-                ) =>
-                    provider.currentlySelectedAssets,
+                selector:
+                    (
+                      BuildContext _,
+                      AssetPickerViewerProvider<File> provider,
+                    ) => provider.currentlySelectedAssets,
                 builder: (_, List<File> currentlySelectedAssets, _) {
                   final File asset = previewAssets.elementAt(snapshot.data!);
-                  final bool isSelected =
-                      currentlySelectedAssets.contains(asset);
+                  final bool isSelected = currentlySelectedAssets.contains(
+                    asset,
+                  );
                   if (isAppleOS(context)) {
                     return _appleOSSelectButton(isSelected, asset);
                   } else {
@@ -1524,10 +1524,7 @@ final class FileAssetPickerViewerBuilderDelegate
           },
         ),
         if (!isAppleOS(context))
-          Text(
-            textDelegate.select,
-            style: const TextStyle(fontSize: 18.0),
-          ),
+          Text(textDelegate.select, style: const TextStyle(fontSize: 18.0)),
       ],
     );
   }
