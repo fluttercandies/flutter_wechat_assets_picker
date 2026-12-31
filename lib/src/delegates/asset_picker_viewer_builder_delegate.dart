@@ -6,9 +6,9 @@ import 'dart:async' show StreamController;
 import 'dart:math' as math show max;
 
 import 'package:extended_image/extended_image.dart';
-import 'package:flutter/material.dart' hide Path;
 import 'package:flutter/semantics.dart' show OrdinalSortKey;
 import 'package:flutter/services.dart' show SystemUiOverlayStyle;
+import 'package:material_ui/material_ui.dart' hide Path;
 import 'package:photo_manager/photo_manager.dart';
 import 'package:photo_manager_image_provider/photo_manager_image_provider.dart';
 import 'package:provider/provider.dart' show Consumer, Selector;
@@ -587,7 +587,7 @@ class DefaultAssetPickerViewerBuilderDelegate<
           if (provider != null)
             ValueListenableBuilder<int>(
               valueListenable: selectedNotifier,
-              builder: (_, int count, __) => Container(
+              builder: (_, int count, _) => Container(
                 width: count > 0 ? double.maxFinite : 0,
                 height: bottomPreviewHeight,
                 color: backgroundColor,
@@ -786,7 +786,7 @@ class DefaultAssetPickerViewerBuilderDelegate<
   @override
   Widget confirmButton(BuildContext context) {
     return Consumer<T?>(
-      builder: (context, T? provider, __) {
+      builder: (context, T? provider, _) {
         assert(
           isWeChatMoment || provider != null,
           'Viewer provider must not be null '

@@ -8,9 +8,9 @@ import 'dart:typed_data' show Uint8List;
 import 'dart:ui' as ui;
 
 import 'package:flutter/gestures.dart' show TapGestureRecognizer;
-import 'package:flutter/material.dart' hide Path;
 import 'package:flutter/semantics.dart' show OrdinalSortKey;
 import 'package:flutter/services.dart' show MethodCall, SystemUiOverlayStyle;
+import 'package:material_ui/material_ui.dart' hide Path;
 import 'package:photo_manager/photo_manager.dart';
 import 'package:photo_manager_image_provider/photo_manager_image_provider.dart';
 import 'package:provider/provider.dart' show Consumer, ReadContext, Selector;
@@ -563,7 +563,7 @@ abstract class AssetPickerBuilderDelegate<Asset, Path> {
   /// 当资源无法被选中时的遮罩
   Widget itemBannedIndicator(BuildContext context, Asset asset) {
     return Consumer<AssetPickerProvider<Asset, Path>>(
-      builder: (_, AssetPickerProvider<Asset, Path> p, __) {
+      builder: (_, AssetPickerProvider<Asset, Path> p, _) {
         if (!p.selectedAssets.contains(asset) && p.selectedMaximumAssets) {
           return Container(
             color: theme.colorScheme.surface.withOpacity(.85),
@@ -786,7 +786,7 @@ abstract class AssetPickerBuilderDelegate<Asset, Path> {
     return ValueListenableBuilder2<PermissionState, bool>(
       firstNotifier: permissionNotifier,
       secondNotifier: permissionOverlayDisplay,
-      builder: (_, PermissionState ps, bool isDisplay, __) {
+      builder: (_, PermissionState ps, bool isDisplay, _) {
         if (ps.isAuth || !isDisplay) {
           return const SizedBox.shrink();
         }
@@ -1268,7 +1268,7 @@ class DefaultAssetPickerBuilderDelegate<T extends DefaultAssetPickerProvider>
     Widget gridLayout(BuildContext context) {
       return ValueListenableBuilder<bool>(
         valueListenable: isSwitchingPath,
-        builder: (_, bool isSwitchingPath, __) => Semantics(
+        builder: (_, bool isSwitchingPath, _) => Semantics(
           excludeSemantics: isSwitchingPath,
           child: RepaintBoundary(
             child: Stack(
@@ -1690,7 +1690,7 @@ class DefaultAssetPickerBuilderDelegate<T extends DefaultAssetPickerProvider>
       valueListenable: isSwitchingPath,
       builder: (_, bool isSwitchingPath, Widget? child) {
         return Consumer<T>(
-          builder: (_, T p, __) {
+          builder: (_, T p, _) {
             final bool isBanned = (!p.selectedAssets.contains(asset) &&
                     p.selectedMaximumAssets) ||
                 (isWeChatMoment &&
@@ -1854,7 +1854,7 @@ class DefaultAssetPickerBuilderDelegate<T extends DefaultAssetPickerProvider>
   @override
   Widget confirmButton(BuildContext context) {
     return Consumer<T>(
-      builder: (_, T p, __) {
+      builder: (_, T p, _) {
         final bool isSelectedNotEmpty = p.isSelectedNotEmpty;
         final bool shouldAllowConfirm =
             isSelectedNotEmpty || p.previousSelectedAssets.isNotEmpty;
@@ -1969,7 +1969,7 @@ class DefaultAssetPickerBuilderDelegate<T extends DefaultAssetPickerProvider>
   Widget pathEntityListBackdrop(BuildContext context) {
     return ValueListenableBuilder<bool>(
       valueListenable: isSwitchingPath,
-      builder: (_, bool isSwitchingPath, __) => Positioned.fill(
+      builder: (_, bool isSwitchingPath, _) => Positioned.fill(
         child: IgnorePointer(
           ignoring: !isSwitchingPath,
           child: ExcludeSemantics(
@@ -2067,7 +2067,7 @@ class DefaultAssetPickerBuilderDelegate<T extends DefaultAssetPickerProvider>
             Flexible(
               child: Selector<T, List<PathWrapper<AssetPathEntity>>>(
                 selector: (_, T p) => p.paths,
-                builder: (_, List<PathWrapper<AssetPathEntity>> paths, __) {
+                builder: (_, List<PathWrapper<AssetPathEntity>> paths, _) {
                   final filtered =
                       paths.where((p) => p.assetCount != 0).toList();
                   return ListView.separated(
@@ -2079,7 +2079,7 @@ class DefaultAssetPickerBuilderDelegate<T extends DefaultAssetPickerProvider>
                       list: filtered,
                       index: i,
                     ),
-                    separatorBuilder: (_, __) => Container(
+                    separatorBuilder: (_, _) => Container(
                       margin: const EdgeInsetsDirectional.only(start: 60),
                       height: 1,
                       color: theme.canvasColor,
@@ -2234,7 +2234,7 @@ class DefaultAssetPickerBuilderDelegate<T extends DefaultAssetPickerProvider>
     }
     return Selector<T, PathWrapper<AssetPathEntity>?>(
       selector: (_, T p) => p.currentPath,
-      builder: (_, PathWrapper<AssetPathEntity>? currentWrapper, __) {
+      builder: (_, PathWrapper<AssetPathEntity>? currentWrapper, _) {
         final bool isSelected = currentWrapper?.path == pathEntity;
         return Semantics(
           label: labelBuffer.toString(),
@@ -2299,7 +2299,7 @@ class DefaultAssetPickerBuilderDelegate<T extends DefaultAssetPickerProvider>
       builder: (_, T p, Widget? child) {
         return ValueListenableBuilder<bool>(
           valueListenable: isSwitchingPath,
-          builder: (_, bool isSwitchingPath, __) => Semantics(
+          builder: (_, bool isSwitchingPath, _) => Semantics(
             enabled: p.isSelectedNotEmpty,
             focusable: !isSwitchingPath,
             hidden: isSwitchingPath,
@@ -2309,7 +2309,7 @@ class DefaultAssetPickerBuilderDelegate<T extends DefaultAssetPickerProvider>
         );
       },
       child: Consumer<T>(
-        builder: (context, T p, __) => GestureDetector(
+        builder: (context, T p, _) => GestureDetector(
           onTap: p.isSelectedNotEmpty
               ? () {
                   viewAsset(context, null, p.selectedAssets.first);
@@ -2317,7 +2317,7 @@ class DefaultAssetPickerBuilderDelegate<T extends DefaultAssetPickerProvider>
               : null,
           child: Selector<T, String>(
             selector: (_, T p) => p.selectedDescriptions,
-            builder: (BuildContext c, __, ___) => Padding(
+            builder: (BuildContext c, _, _) => Padding(
               padding: const EdgeInsets.symmetric(vertical: 12),
               child: ScaleText(
                 '${textDelegate.preview}'
@@ -2342,7 +2342,7 @@ class DefaultAssetPickerBuilderDelegate<T extends DefaultAssetPickerProvider>
   @override
   Widget itemBannedIndicator(BuildContext context, AssetEntity asset) {
     return Consumer<T>(
-      builder: (_, T p, __) {
+      builder: (_, T p, _) {
         final bool isDisabled =
             (!p.selectedAssets.contains(asset) && p.selectedMaximumAssets) ||
                 (isWeChatMoment &&
@@ -2365,7 +2365,7 @@ class DefaultAssetPickerBuilderDelegate<T extends DefaultAssetPickerProvider>
     final Duration duration = switchingPathDuration * 0.75;
     return Selector<T, String>(
       selector: (_, T p) => p.selectedDescriptions,
-      builder: (BuildContext context, String descriptions, __) {
+      builder: (BuildContext context, String descriptions, _) {
         final bool selected = descriptions.contains(asset.toString());
         final Widget innerSelector = AnimatedContainer(
           duration: duration,
@@ -2430,7 +2430,7 @@ class DefaultAssetPickerBuilderDelegate<T extends DefaultAssetPickerProvider>
               }
             : null,
         child: Consumer<T>(
-          builder: (_, T p, __) {
+          builder: (_, T p, _) {
             final int index = p.selectedAssets.indexOf(asset);
             final bool selected = index != -1;
             return AnimatedContainer(

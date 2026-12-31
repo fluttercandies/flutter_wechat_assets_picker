@@ -15,16 +15,17 @@ repository: https://github.com/fluttercandies/flutter_wechat_assets_picker
 issue_tracker: https://github.com/fluttercandies/flutter_wechat_assets_picker/issues
 
 environment:
-  sdk: ^3.6.0
-  flutter: '>=3.27.0'
+  sdk: ^3.12.0
+  flutter: '>=3.44.0'
 
 dependencies:
   flutter:
     sdk: flutter
 
-  wechat_picker_library: ^1.0.7
+  wechat_picker_library: ^2.0.0
 
   extended_image: '>=8.3.0 <11.0.0'
+  material_ui: ^1.2.0
   meta: ^1.12.0
   photo_manager: ^3.5.0
   photo_manager_image_provider: ^2.2.0
@@ -33,11 +34,20 @@ dependencies:
   visibility_detector: ^0.4.0
 
 dev_dependencies:
+  cupertino_ui: ^1.0.2
   flutter_lints: any
   flutter_localizations:
     sdk: flutter
   flutter_test:
     sdk: flutter
+
+# TODO(Ituking): Remove once wechat_picker_library 2.0.0 is published.
+# https://github.com/fluttercandies/flutter_wechat_picker_library/pull/8
+dependency_overrides:
+  wechat_picker_library:
+    git:
+      url: https://github.com/Ituking/flutter_wechat_picker_library.git
+      ref: 8eb85d37f333917a2e346bf6705618f2188b0969
 
 flutter:
   assets:

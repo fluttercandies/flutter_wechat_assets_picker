@@ -5,8 +5,8 @@
 import 'dart:async' show Completer;
 import 'dart:io' as io show Platform;
 
-import 'package:flutter/material.dart' hide Path;
 import 'package:flutter/services.dart' show MethodCall;
+import 'package:material_ui/material_ui.dart' hide Path;
 import 'package:photo_manager/photo_manager.dart';
 import 'package:wechat_picker_library/wechat_picker_library.dart';
 

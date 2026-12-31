@@ -7,7 +7,7 @@ import 'dart:io' as io show Platform;
 import 'dart:math' as math show max;
 import 'dart:typed_data' show Uint8List;
 
-import 'package:flutter/material.dart' hide Path;
+import 'package:material_ui/material_ui.dart' hide Path;
 import 'package:photo_manager/photo_manager.dart';
 
 import '../constants/constants.dart';

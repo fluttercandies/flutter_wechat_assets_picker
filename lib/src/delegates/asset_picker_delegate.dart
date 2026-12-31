@@ -2,8 +2,8 @@
 // Use of this source code is governed by an Apache license that can be found
 // in the LICENSE file.
 
-import 'package:flutter/material.dart' hide Path;
 import 'package:flutter/services.dart' show MethodCall;
+import 'package:material_ui/material_ui.dart' hide Path;
 import 'package:photo_manager/photo_manager.dart';
 import 'package:wechat_picker_library/wechat_picker_library.dart'
     show buildTheme;

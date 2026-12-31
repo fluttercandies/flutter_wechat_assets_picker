@@ -4,8 +4,8 @@
 
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:wechat_assets_picker/wechat_assets_picker.dart';
 
@@ -367,9 +367,9 @@ final class MultiTabAssetPickerBuilder
 
     return ChangeNotifierProvider<TabController>.value(
       value: _tabController,
-      builder: (_, __) => Selector<TabController, int>(
+      builder: (_, _) => Selector<TabController, int>(
         selector: (_, TabController p) => p.index,
-        builder: (_, int index, __) {
+        builder: (_, int index, _) {
           return ChangeNotifierProvider<DefaultAssetPickerProvider>.value(
             value: switch (index) {
               1 => videosProvider,
@@ -386,7 +386,7 @@ final class MultiTabAssetPickerBuilder
   @override
   Widget confirmButton(BuildContext context) {
     final Widget button = Consumer<DefaultAssetPickerProvider>(
-      builder: (_, DefaultAssetPickerProvider p, __) {
+      builder: (_, DefaultAssetPickerProvider p, _) {
         return MaterialButton(
           minWidth: p.isSelectedNotEmpty ? 48 : 20,
           height: appBarItemHeight,
@@ -418,16 +418,16 @@ final class MultiTabAssetPickerBuilder
     );
     return ChangeNotifierProvider<TabController>.value(
       value: _tabController,
-      builder: (_, __) => Selector<TabController, int>(
+      builder: (_, _) => Selector<TabController, int>(
         selector: (_, TabController p) => p.index,
-        builder: (_, int index, __) {
+        builder: (_, int index, _) {
           return ChangeNotifierProvider<DefaultAssetPickerProvider>.value(
             value: switch (index) {
               1 => videosProvider,
               2 => imagesProvider,
               _ => provider,
             },
-            builder: (_, __) => button,
+            builder: (_, _) => button,
           );
         },
       ),
@@ -523,7 +523,7 @@ final class MultiTabAssetPickerBuilder
 
   Widget _buildGrid(BuildContext context) {
     return Consumer<DefaultAssetPickerProvider>(
-      builder: (context, p, __) {
+      builder: (context, p, _) {
         final hasAssetsToDisplay = p.hasAssetsToDisplay;
         final shouldBuildSpecialItems = assetsGridSpecialItemsFinalized(
           context: context,

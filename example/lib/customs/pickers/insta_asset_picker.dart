@@ -11,8 +11,8 @@ library;
 import 'dart:math';
 
 import 'package:extended_image/extended_image.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:wechat_assets_picker/wechat_assets_picker.dart';
 
@@ -482,13 +482,13 @@ final class InstaAssetPickerBuilder extends DefaultAssetPickerBuilderDelegate {
       },
       child: ValueListenableBuilder<AssetEntity?>(
         valueListenable: _previewAsset,
-        builder: (BuildContext context, AssetEntity? previewAsset, __) =>
+        builder: (BuildContext context, AssetEntity? previewAsset, _) =>
             SizedBox(
           width: MediaQuery.sizeOf(context).width,
           height: previewHeight(context),
           child: Selector<DefaultAssetPickerProvider, List<AssetEntity>>(
             selector: (_, p) => p.selectedAssets,
-            builder: (_, selected, __) {
+            builder: (_, selected, _) {
               if (previewAsset == null && selected.isEmpty) {
                 return loadingIndicator(context);
               }
@@ -647,7 +647,7 @@ final class InstaAssetPickerBuilder extends DefaultAssetPickerBuilderDelegate {
   Widget _buildListAlbums(BuildContext context) {
     appBarPreferredSize ??= appBar(context).preferredSize;
     return Consumer<DefaultAssetPickerProvider>(
-      builder: (context, provider, __) {
+      builder: (context, provider, _) {
         if (isAppleOS(context)) {
           return pathEntityListWidget(context);
         }
@@ -655,7 +655,7 @@ final class InstaAssetPickerBuilder extends DefaultAssetPickerBuilderDelegate {
         // NOTE: fix position on android, quite hacky could be optimized
         return ValueListenableBuilder<bool>(
           valueListenable: isSwitchingPath,
-          builder: (_, bool isSwitchingPath, __) => Transform.translate(
+          builder: (_, bool isSwitchingPath, _) => Transform.translate(
             offset: isSwitchingPath
                 ? Offset(
                     0,
@@ -675,7 +675,7 @@ final class InstaAssetPickerBuilder extends DefaultAssetPickerBuilderDelegate {
   Widget _buildGrid(BuildContext context) {
     appBarPreferredSize ??= appBar(context).preferredSize;
     return Consumer<DefaultAssetPickerProvider>(
-      builder: (context, p, __) {
+      builder: (context, p, _) {
         final hasAssetsToDisplay = p.hasAssetsToDisplay;
         final shouldBuildSpecialItems = assetsGridSpecialItemsFinalized(
           context: context,

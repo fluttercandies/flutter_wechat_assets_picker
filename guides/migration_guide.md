@@ -8,6 +8,7 @@ This document gathered all breaking changes and migrations requirement between m
 
 ## Breaking changes in versions
 
+- [11.0.0](#1100)
 - [10.0.0](#1000)
 - [9.2.0](#920)
 - [9.1.0](#910)
@@ -19,6 +20,35 @@ This document gathered all breaking changes and migrations requirement between m
 - [7.0.0](#700)
 - [6.0.0](#600)
 - [5.0.0](#500)
+
+## 11.0.0
+
+### Summary
+
+The package now uses `material_ui` instead of the deprecated `package:flutter/material.dart`,
+and requires Flutter 3.44.0 or later.
+The two libraries declare separate types, so apps need to migrate to `material_ui` as well.
+
+### Details
+
+- `ThemeData` in the public API, such as `AssetPickerConfig.pickerTheme` and `AssetPicker.themeData`,
+  now comes from `material_ui`.
+- The picker reads `MaterialLocalizations` from `material_ui`.
+  Use the `MaterialApp` and `GlobalMaterialLocalizations.delegate` from `material_ui`.
+
+Before:
+
+```dart
+import 'package:flutter/material.dart';
+```
+
+After:
+
+```dart
+import 'package:material_ui/material_ui.dart';
+```
+
+Run `dart fix --apply --code=migrate_design_widgets` to migrate most of the imports.
 
 ## 10.0.0
 

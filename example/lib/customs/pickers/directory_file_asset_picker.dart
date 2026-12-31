@@ -6,8 +6,8 @@ import 'dart:io';
 import 'dart:math' as math;
 import 'dart:typed_data' as typed_data;
 
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:path/path.dart' show basename;
 import 'package:path_provider/path_provider.dart';
 import 'package:provider/provider.dart';
@@ -415,7 +415,7 @@ final class FileAssetPickerBuilder
                 FileAssetPickerProvider provider,
               ) =>
                   provider.hasAssetsToDisplay,
-              builder: (_, bool hasAssetsToDisplay, __) {
+              builder: (_, bool hasAssetsToDisplay, _) {
                 return AnimatedSwitcher(
                   duration: switchingPathDuration,
                   child: hasAssetsToDisplay
@@ -464,7 +464,7 @@ final class FileAssetPickerBuilder
         Positioned.fill(
           child: Selector<FileAssetPickerProvider, bool>(
             selector: (_, FileAssetPickerProvider p) => p.hasAssetsToDisplay,
-            builder: (BuildContext context, bool hasAssetsToDisplay, __) {
+            builder: (BuildContext context, bool hasAssetsToDisplay, _) {
               return AnimatedSwitcher(
                 duration: switchingPathDuration,
                 child: hasAssetsToDisplay
@@ -624,7 +624,7 @@ final class FileAssetPickerBuilder
             child: Selector<FileAssetPickerProvider, List<File>>(
               selector: (_, FileAssetPickerProvider provider) =>
                   provider.currentAssets,
-              builder: (context, List<File> assets, __) => CustomScrollView(
+              builder: (context, List<File> assets, _) => CustomScrollView(
                 physics: const AlwaysScrollableScrollPhysics(),
                 controller: gridScrollController,
                 anchor: isAppleOS(context) ? anchor : 0,
@@ -746,7 +746,7 @@ final class FileAssetPickerBuilder
   Widget confirmButton(BuildContext context) {
     return Center(
       child: Consumer<FileAssetPickerProvider>(
-        builder: (_, FileAssetPickerProvider provider, __) {
+        builder: (_, FileAssetPickerProvider provider, _) {
           return MaterialButton(
             minWidth: provider.isSelectedNotEmpty ? 48.0 : 20.0,
             height: appBarItemHeight,
@@ -790,7 +790,7 @@ final class FileAssetPickerBuilder
   Widget pathEntityListBackdrop(BuildContext context) {
     return ValueListenableBuilder<bool>(
       valueListenable: isSwitchingPath,
-      builder: (_, bool isSwitchingPath, __) => IgnorePointer(
+      builder: (_, bool isSwitchingPath, _) => IgnorePointer(
         ignoring: !isSwitchingPath,
         child: GestureDetector(
           onTap: () => this.isSwitchingPath.value = false,
@@ -839,7 +839,7 @@ final class FileAssetPickerBuilder
       ),
       child: Selector<FileAssetPickerProvider, List<PathWrapper<Directory>>>(
         selector: (_, FileAssetPickerProvider p) => p.paths,
-        builder: (_, List<PathWrapper<Directory>> paths, __) {
+        builder: (_, List<PathWrapper<Directory>> paths, _) {
           return ListView.separated(
             padding: const EdgeInsetsDirectional.only(top: 1.0),
             itemCount: paths.length,
@@ -848,7 +848,7 @@ final class FileAssetPickerBuilder
               list: paths,
               index: index,
             ),
-            separatorBuilder: (_, __) => Container(
+            separatorBuilder: (_, _) => Container(
               margin: const EdgeInsetsDirectional.only(start: 60.0),
               height: 1.0,
               color: theme.canvasColor,
@@ -879,7 +879,7 @@ final class FileAssetPickerBuilder
             children: <Widget>[
               Selector<FileAssetPickerProvider, PathWrapper<Directory>?>(
                 selector: (_, FileAssetPickerProvider p) => p.currentPath,
-                builder: (_, PathWrapper<Directory>? currentWrapper, __) {
+                builder: (_, PathWrapper<Directory>? currentWrapper, _) {
                   if (currentWrapper == null) {
                     return const SizedBox.shrink();
                   }
@@ -981,7 +981,7 @@ final class FileAssetPickerBuilder
               ),
               Selector<FileAssetPickerProvider, PathWrapper<Directory>>(
                 selector: (_, FileAssetPickerProvider p) => p.currentPath!,
-                builder: (_, PathWrapper<Directory> currentPathEntity, __) {
+                builder: (_, PathWrapper<Directory> currentPathEntity, _) {
                   if (currentPathEntity == wrapper) {
                     return const AspectRatio(
                       aspectRatio: 1.0,
@@ -1001,7 +1001,7 @@ final class FileAssetPickerBuilder
   @override
   Widget previewButton(BuildContext context) {
     return Consumer<FileAssetPickerProvider>(
-      builder: (_, p, __) {
+      builder: (_, p, _) {
         final isSelectedNotEmpty = p.isSelectedNotEmpty;
         return GestureDetector(
           onTap: isSelectedNotEmpty
@@ -1011,7 +1011,7 @@ final class FileAssetPickerBuilder
             padding: const EdgeInsets.symmetric(vertical: 12.0),
             child: Selector<FileAssetPickerProvider, List<File>>(
               selector: (_, FileAssetPickerProvider p) => p.selectedAssets,
-              builder: (_, List<File> selectedAssets, __) {
+              builder: (_, List<File> selectedAssets, _) {
                 return Text(
                   isSelectedNotEmpty
                       ? '${textDelegate.preview}'
@@ -1036,7 +1036,7 @@ final class FileAssetPickerBuilder
   Widget selectIndicator(BuildContext context, int index, File asset) {
     return Selector<FileAssetPickerProvider, List<File>>(
       selector: (_, FileAssetPickerProvider p) => p.selectedAssets,
-      builder: (_, List<File> selectedAssets, __) {
+      builder: (_, List<File> selectedAssets, _) {
         final bool isSelected =
             selectedAssets.where((File f) => f.path == asset.path).isNotEmpty;
         final double indicatorSize =
@@ -1108,7 +1108,7 @@ final class FileAssetPickerBuilder
   Widget selectedBackdrop(BuildContext context, int index, File asset) {
     return Selector<FileAssetPickerProvider, List<File>>(
       selector: (_, FileAssetPickerProvider p) => p.selectedAssets,
-      builder: (_, List<File> selectedAssets, __) {
+      builder: (_, List<File> selectedAssets, _) {
         final bool isSelected =
             selectedAssets.where((File f) => f.path == asset.path).isNotEmpty;
         return Positioned.fill(
@@ -1151,7 +1151,7 @@ final class FileAssetPickerBuilder
         data: theme,
         child: ChangeNotifierProvider<FileAssetPickerProvider>.value(
           value: provider,
-          builder: (BuildContext c, __) => Material(
+          builder: (BuildContext c, _) => Material(
             color: theme.canvasColor,
             child: Stack(
               fit: StackFit.expand,
@@ -1298,7 +1298,7 @@ final class FileAssetPickerViewerBuilderDelegate
               child: Selector<AssetPickerViewerProvider<File>, List<File>>(
                 selector: (_, AssetPickerViewerProvider<File> p) =>
                     p.currentlySelectedAssets,
-                builder: (_, List<File> currentlySelectedAssets, __) {
+                builder: (_, List<File> currentlySelectedAssets, _) {
                   final bool isSelected = currentlySelectedAssets
                       .where((File f) => f.path == asset.path)
                       .isNotEmpty;
@@ -1444,7 +1444,7 @@ final class FileAssetPickerViewerBuilderDelegate
     return ChangeNotifierProvider<AssetPickerViewerProvider<File>>.value(
       value: provider!,
       child: Consumer<AssetPickerViewerProvider<File>>(
-        builder: (_, AssetPickerViewerProvider<File> provider, __) {
+        builder: (_, AssetPickerViewerProvider<File> provider, _) {
           return MaterialButton(
             minWidth: () {
               return provider.isSelectedNotEmpty ? 48.0 : 20.0;
@@ -1509,7 +1509,7 @@ final class FileAssetPickerViewerBuilderDelegate
                   AssetPickerViewerProvider<File> provider,
                 ) =>
                     provider.currentlySelectedAssets,
-                builder: (_, List<File> currentlySelectedAssets, __) {
+                builder: (_, List<File> currentlySelectedAssets, _) {
                   final File asset = previewAssets.elementAt(snapshot.data!);
                   final bool isSelected =
                       currentlySelectedAssets.contains(asset);

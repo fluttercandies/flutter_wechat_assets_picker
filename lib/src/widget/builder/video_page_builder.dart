@@ -4,7 +4,7 @@
 
 import 'dart:io';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:photo_manager/photo_manager.dart';
 import 'package:video_player/video_player.dart';
 import 'package:wechat_picker_library/wechat_picker_library.dart';
@@ -200,7 +200,7 @@ class _VideoPageBuilderState extends State<VideoPageBuilder> {
         if (!widget.hasOnlyOneVideoAndMoment)
           ValueListenableBuilder<bool>(
             valueListenable: isPlaying,
-            builder: (_, bool value, __) => GestureDetector(
+            builder: (_, bool value, _) => GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: value || MediaQuery.accessibleNavigationOf(context)
                   ? () {

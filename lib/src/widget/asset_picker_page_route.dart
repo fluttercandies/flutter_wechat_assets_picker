@@ -2,7 +2,7 @@
 // Use of this source code is governed by an Apache license that can be found
 // in the LICENSE file.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Build [AssetPickerPageRoute] with the given generic type.
 /// 构建匹配泛型的 [AssetPickerPageRoute]

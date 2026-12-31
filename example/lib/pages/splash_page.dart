@@ -2,7 +2,7 @@
 // Use of this source code is governed by an Apache license that can be found
 // in the LICENSE file.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
 import '../main.dart';
@@ -31,8 +31,8 @@ class _SplashPageState extends State<SplashPage> {
     if (mounted) {
       Navigator.maybeOf(context)?.pushReplacement(
         PageRouteBuilder<void>(
-          pageBuilder: (_, __, ___) => const HomePage(),
-          transitionsBuilder: (_, Animation<double> a, __, Widget child) {
+          pageBuilder: (_, _, _) => const HomePage(),
+          transitionsBuilder: (_, Animation<double> a, _, Widget child) {
             return FadeTransition(opacity: a, child: child);
           },
           transitionDuration: const Duration(seconds: 1),

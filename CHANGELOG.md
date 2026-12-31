@@ -9,7 +9,17 @@ that can be found in the LICENSE file. -->
 
 ## Unreleased
 
-*None.*
+> [!IMPORTANT]
+> See the [Migration Guide](guides/migration_guide.md#1100) for the details of breaking changes.
+
+**Breaking changes**
+
+- Migrate from `package:flutter/material.dart` to `material_ui`. Types such as `ThemeData` in the public API now come from `material_ui`.
+- Drop support for Flutter versions below 3.44.0.
+
+**Fixes**
+
+- Fix the picker failing to open in apps that have migrated to `material_ui`.
 
 ## 10.1.3
 
